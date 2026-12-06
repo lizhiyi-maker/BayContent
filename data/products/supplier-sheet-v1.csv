@@ -1,0 +1,12 @@
+字段,值,单位,来源位置
+商品ID,sku-demo-01,,
+材质,竹,,"row:2,column:material"
+颜色,原木色,,"row:2,column:color"
+宽度,24,cm,"row:2,column:width_cm"
+深度,12,cm,"row:2,column:depth_cm"
+高度,18,cm,"row:2,column:height_cm"
+层数,2,层,"row:2,column:layers"
+重量,0.9,kg,"row:2,column:weight_g"
+包装内容,"本体1台、説明書1枚",,"row:2,column:package_contents"
+是否需电池,否,,"row:2,column:battery_required"
+承重,,,"row:2,column:load_capacity"

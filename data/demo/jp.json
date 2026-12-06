@@ -1,0 +1,381 @@
+{
+  "market": "JP",
+  "brief": {
+    "brief_id": "brief-sku-demo-01-jp",
+    "product_id": "sku-demo-01",
+    "product_version": 1,
+    "platform": "amazon",
+    "market": "JP",
+    "locale": "ja-JP",
+    "audience_hypothesis": "未検証：ワンルームなど狭いデスクで作業する人",
+    "scenarios": [
+      {
+        "text": "幅・奥行・高さの順で表記し、大詞＋規格＋シーンで区切る",
+        "basis": "market_convention",
+        "ref": null,
+        "status": "hypothesis"
+      },
+      {
+        "text": "桌面面积受限时，编辑类内容普遍建议往竖向要空间（层架、壁挂），而不是换更大的桌子",
+        "basis": "insight",
+        "ref": "ins-01",
+        "status": "hypothesis"
+      },
+      {
+        "text": "把显示器抬起来后，下面会空出一条可收纳的窄带，键盘、本子都能塞进去",
+        "basis": "insight",
+        "ref": "ins-02",
+        "status": "hypothesis"
+      },
+      {
+        "text": "日本站商品名硬上限 75 字符（含空格），关键词必须压缩，不能像美国站那样堆长尾",
+        "basis": "insight",
+        "ref": "ins-03",
+        "status": "hypothesis"
+      }
+    ],
+    "terminology": [
+      {
+        "zh": "竹",
+        "target": "竹製",
+        "source": "team_glossary_v1"
+      },
+      {
+        "zh": "原木色",
+        "target": "ナチュラルカラー",
+        "source": "team_glossary_v1"
+      },
+      {
+        "zh": "本体",
+        "target": "本体",
+        "source": "team_glossary_v1"
+      },
+      {
+        "zh": "説明書",
+        "target": "説明書",
+        "source": "team_glossary_v1"
+      }
+    ],
+    "units": "metric",
+    "tone": "簡潔・実用重視、断定表現を避ける",
+    "forbidden_claims": [
+      "100%",
+      "100%品質保証",
+      "99.9%",
+      "ベストセラー",
+      "人気商品",
+      "抗菌",
+      "治疗颈椎病",
+      "無料配送",
+      "环保认证"
+    ],
+    "uncertainties": [
+      "没有单位格式规则，单位顺序按市场惯例猜测",
+      "「桌面面积受限时，编辑类内容普遍建议往竖向要空间（层架、壁挂），而不是换更大的桌子」来自 ins-01，目标市场尚无证据",
+      "「把显示器抬起来后，下面会空出一条可收纳的窄带，键盘、本子都能塞进去」来自 ins-02，目标市场尚无证据",
+      "「日本站商品名硬上限 75 字符（含空格），关键词必须压缩，不能像美国站那样堆长尾」来自 ins-03，目标市场尚无证据",
+      "有 3 张模拟洞察卡被排除，未进入简报",
+      "缺少 load_capacity_kg 的依据，涉及该项的表述一律不得生成",
+      "关键词无真实搜索量数据，只能作为建议"
+    ],
+    "image_scene_prompt": "compact apartment desk by a window, low monitor, warm indoor light, plain wall, no clutter; only the background and environment change, the product itself stays unchanged"
+  },
+  "draft": {
+    "artifact_id": "art-sku-demo-01-amazon-jp",
+    "product_id": "sku-demo-01",
+    "product_version": 1,
+    "brief_id": "brief-sku-demo-01-jp",
+    "platform": "amazon",
+    "market": "JP",
+    "locale": "ja-JP",
+    "version": 1,
+    "fields": {
+      "title": "卓上収納ラック 2段 竹製 幅24cm 省スペース デスク整理",
+      "bullets": [
+        "2段の棚で、ペンや付箋、小物を手の届く場所にまとめられます。",
+        "幅24cm・奥行12cm・高さ18cm。狭いデスクでも置き場所を取らず、縦の空間を使えます。",
+        "竹製のナチュラルカラー。移動しやすい重さ（約900g）です。",
+        "セット内容は本体1台と説明書1枚。電池は使用しません。",
+        "モニター下のすき間にも収まり、画面を遮らない高さです。"
+      ],
+      "description": "幅24cm・奥行12cm・高さ18cmの2段ラックです。文房具やケーブル、小型機器を分けて収納でき、デスクの平面を広く使えます。セット内容は本体1台と説明書1枚です。",
+      "keywords": [
+        "卓上収納",
+        "デスク収納ラック",
+        "竹製 ラック",
+        "2段 収納",
+        "モニター下 収納"
+      ],
+      "script": null
+    },
+    "claim_evidence": [
+      {
+        "field": "title",
+        "span": "幅24cm",
+        "fact_ids": [
+          "fact-17"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "title",
+        "span": "竹製",
+        "fact_ids": [
+          "fact-05"
+        ],
+        "derivation": "translate"
+      },
+      {
+        "field": "title",
+        "span": "2段",
+        "fact_ids": [
+          "fact-20"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "description",
+        "span": "幅24cm",
+        "fact_ids": [
+          "fact-17"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "description",
+        "span": "奥行12cm",
+        "fact_ids": [
+          "fact-18"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "description",
+        "span": "高さ18cm",
+        "fact_ids": [
+          "fact-19"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[1]",
+        "span": "奥行12cm",
+        "fact_ids": [
+          "fact-18"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[1]",
+        "span": "高さ18cm",
+        "fact_ids": [
+          "fact-19"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[2]",
+        "span": "約900g",
+        "fact_ids": [
+          "fact-21"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[2]",
+        "span": "竹製",
+        "fact_ids": [
+          "fact-05"
+        ],
+        "derivation": "translate"
+      },
+      {
+        "field": "bullets[3]",
+        "span": "本体1台と説明書1枚",
+        "fact_ids": [
+          "fact-23"
+        ],
+        "derivation": "translate"
+      },
+      {
+        "field": "bullets[3]",
+        "span": "電池は使用しません",
+        "fact_ids": [
+          "fact-24"
+        ],
+        "derivation": "direct"
+      }
+    ],
+    "strategy_notes": [],
+    "warnings": [
+      "「省スペース」は市場慣行からの仮説で、日本站の評論による裏付けは未取得",
+      "キーワードは実検索量データ未使用のため「提案」扱い"
+    ],
+    "status": "needs_review",
+    "prompt_version": "platform-content-writer@0.1",
+    "model": "offline-writer@1"
+  },
+  "checks": [
+    {
+      "check_id": "chk-hard-1",
+      "target_type": "artifact",
+      "target_id": "art-sku-demo-01-amazon-jp",
+      "layer": "hard",
+      "rule_id": "amz-jp-title-len",
+      "severity": "pass",
+      "field": "title",
+      "quote": "卓上収納ラック 2段 竹製 幅24cm 省スペース デスク整理",
+      "problem": "标题 31 字符，未超过 75",
+      "missing_evidence": null,
+      "suggestion": null
+    },
+    {
+      "check_id": "chk-sem-1",
+      "target_type": "artifact",
+      "target_id": "art-sku-demo-01-amazon-jp",
+      "layer": "semantic",
+      "rule_id": "semantic-keyword-volume",
+      "severity": "info_missing",
+      "field": "keywords",
+      "quote": "卓上収納 / デスク収納ラック / 竹製 ラック",
+      "problem": "关键词未使用真实搜索量数据，只能作为建议",
+      "missing_evidence": "目标站点的关键词工具数据（ABA / 关键词规划师）",
+      "suggestion": "答辩时明确说这是建议而非选词结论"
+    }
+  ],
+  "revised": {
+    "artifact_id": "art-sku-demo-01-amazon-jp",
+    "product_id": "sku-demo-01",
+    "product_version": 1,
+    "brief_id": "brief-sku-demo-01-jp",
+    "platform": "amazon",
+    "market": "JP",
+    "locale": "ja-JP",
+    "version": 2,
+    "fields": {
+      "title": "卓上収納ラック 2段 竹製 幅24cm 省スペース デスク整理",
+      "bullets": [
+        "2段の棚で、ペンや付箋、小物を手の届く場所にまとめられます。",
+        "幅24cm・奥行12cm・高さ18cm。狭いデスクでも置き場所を取らず、縦の空間を使えます。",
+        "竹製のナチュラルカラー。移動しやすい重さ（約900g）です。",
+        "セット内容は本体1台と説明書1枚。電池は使用しません。",
+        "モニター下のすき間にも収まり、画面を遮らない高さです。"
+      ],
+      "description": "幅24cm・奥行12cm・高さ18cmの2段ラックです。文房具やケーブル、小型機器を分けて収納でき、デスクの平面を広く使えます。セット内容は本体1台と説明書1枚です。",
+      "keywords": [
+        "卓上収納",
+        "デスク収納ラック",
+        "竹製 ラック",
+        "2段 収納",
+        "モニター下 収納"
+      ],
+      "script": null
+    },
+    "claim_evidence": [
+      {
+        "field": "title",
+        "span": "幅24cm",
+        "fact_ids": [
+          "fact-17"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "title",
+        "span": "竹製",
+        "fact_ids": [
+          "fact-05"
+        ],
+        "derivation": "translate"
+      },
+      {
+        "field": "title",
+        "span": "2段",
+        "fact_ids": [
+          "fact-20"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "description",
+        "span": "幅24cm",
+        "fact_ids": [
+          "fact-17"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "description",
+        "span": "奥行12cm",
+        "fact_ids": [
+          "fact-18"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "description",
+        "span": "高さ18cm",
+        "fact_ids": [
+          "fact-19"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[1]",
+        "span": "奥行12cm",
+        "fact_ids": [
+          "fact-18"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[1]",
+        "span": "高さ18cm",
+        "fact_ids": [
+          "fact-19"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[2]",
+        "span": "約900g",
+        "fact_ids": [
+          "fact-21"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[2]",
+        "span": "竹製",
+        "fact_ids": [
+          "fact-05"
+        ],
+        "derivation": "translate"
+      },
+      {
+        "field": "bullets[3]",
+        "span": "本体1台と説明書1枚",
+        "fact_ids": [
+          "fact-23"
+        ],
+        "derivation": "translate"
+      },
+      {
+        "field": "bullets[3]",
+        "span": "電池は使用しません",
+        "fact_ids": [
+          "fact-24"
+        ],
+        "derivation": "direct"
+      }
+    ],
+    "strategy_notes": [],
+    "warnings": [
+      "「省スペース」は市場慣行からの仮説で、日本站の評論による裏付けは未取得",
+      "キーワードは実検索量データ未使用のため「提案」扱い"
+    ],
+    "status": "needs_review",
+    "prompt_version": "platform-content-writer@0.1",
+    "model": "offline-writer@1"
+  }
+}

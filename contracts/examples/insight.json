@@ -1,0 +1,21 @@
+{
+  "insight_id": "ins-03",
+  "topic": "日本居家收纳",
+  "summary": "日本小户型内容里『省スペース』『すき間』是高频表达，但未由日本站评论验证",
+  "excerpts": [
+    {
+      "text": "ワンルームだと、すき間をどう使うかが焦点になる。",
+      "url": "https://example.local/ins-03",
+      "author": "匿名（模拟）"
+    }
+  ],
+  "retrieved_at": "2026-12-02",
+  "region_applicability": {
+    "CN": "not_applicable",
+    "JP": "hypothesis",
+    "US": "not_applicable"
+  },
+  "confidence": "low",
+  "validated_by": [],
+  "data_label": "simulated"
+}

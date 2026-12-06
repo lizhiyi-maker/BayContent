@@ -1,0 +1,57 @@
+{
+  "job_id": "job-11",
+  "kind": "image",
+  "product_id": "sku-demo-01",
+  "product_version": 1,
+  "targets": [
+    {
+      "platform": "amazon",
+      "market": "US"
+    },
+    {
+      "platform": "amazon",
+      "market": "JP"
+    }
+  ],
+  "status": "running",
+  "nodes": [
+    {
+      "name": "remove_bg",
+      "target": "photo-01",
+      "status": "done",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "name": "make_white_main",
+      "target": "amazon/US",
+      "status": "done",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "name": "generate_scene",
+      "target": "amazon/US/provider_a",
+      "status": "done",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "name": "generate_scene",
+      "target": "amazon/JP/provider_a",
+      "status": "running",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "name": "check_fidelity",
+      "target": "amazon/JP/provider_b",
+      "status": "failed",
+      "attempts": 2,
+      "error": "FIDELITY_BLOCKED"
+    }
+  ],
+  "idempotency_key": "sku-demo-01:v1:image:white_main,scene:US,JP",
+  "created_at": "2026-12-02T10:00:00",
+  "heartbeat_at": "2026-12-02T10:00:00"
+}

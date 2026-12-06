@@ -1,0 +1,391 @@
+{
+  "market": "US",
+  "brief": {
+    "brief_id": "brief-sku-demo-01-us",
+    "product_id": "sku-demo-01",
+    "product_version": 1,
+    "platform": "amazon",
+    "market": "US",
+    "locale": "en-US",
+    "audience_hypothesis": "待验证：桌面进深有限、在家办公的人",
+    "scenarios": [
+      {
+        "text": "英寸在前、厘米放括号内",
+        "basis": "rule",
+        "ref": "amz-us-unit-format",
+        "status": "hypothesis"
+      },
+      {
+        "text": "桌面面积受限时，编辑类内容普遍建议往竖向要空间（层架、壁挂），而不是换更大的桌子",
+        "basis": "insight",
+        "ref": "ins-01",
+        "status": "hypothesis"
+      },
+      {
+        "text": "把显示器抬起来后，下面会空出一条可收纳的窄带，键盘、本子都能塞进去",
+        "basis": "insight",
+        "ref": "ins-02",
+        "status": "hypothesis"
+      }
+    ],
+    "terminology": [
+      {
+        "zh": "竹",
+        "target": "bamboo",
+        "source": "team_glossary_v1"
+      },
+      {
+        "zh": "原木色",
+        "target": "natural finish",
+        "source": "team_glossary_v1"
+      },
+      {
+        "zh": "本体",
+        "target": "rack",
+        "source": "team_glossary_v1"
+      },
+      {
+        "zh": "説明書",
+        "target": "instruction sheet",
+        "source": "team_glossary_v1"
+      }
+    ],
+    "units": "metric_with_imperial",
+    "tone": "简洁、讲实用，不堆形容词；不写没有事实支撑的功能词",
+    "forbidden_claims": [
+      "100%",
+      "100% quality guaranteed",
+      "99.9%",
+      "amazon's choice",
+      "antibacterial",
+      "antimicrobial",
+      "best seller",
+      "free shipping",
+      "top seller",
+      "抗菌",
+      "治疗颈椎病",
+      "环保认证",
+      "除菌"
+    ],
+    "uncertainties": [
+      "单位与标题惯例依据 amz-us-unit-format，该规则原文尚未核验",
+      "「桌面面积受限时，编辑类内容普遍建议往竖向要空间（层架、壁挂），而不是换更大的桌子」来自 ins-01，目标市场尚无证据",
+      "「把显示器抬起来后，下面会空出一条可收纳的窄带，键盘、本子都能塞进去」来自 ins-02，目标市场尚无证据",
+      "有 3 张模拟洞察卡被排除，未进入简报",
+      "缺少 load_capacity_kg 的依据，涉及该项的表述一律不得生成",
+      "关键词无真实搜索量数据，只能作为建议"
+    ],
+    "image_scene_prompt": "bright home office desk with a laptop and an external monitor, morning daylight, neutral wall, shallow depth of field; only the background and environment change, the product itself stays unchanged"
+  },
+  "draft": {
+    "artifact_id": "art-sku-demo-01-amazon-us",
+    "product_id": "sku-demo-01",
+    "product_version": 1,
+    "brief_id": "brief-sku-demo-01-us",
+    "platform": "amazon",
+    "market": "US",
+    "locale": "en-US",
+    "version": 1,
+    "fields": {
+      "title": "Bamboo Desk Organizer, 2-Tier, 9.4 in (24 cm) Wide, Compact Shelf for Small Desks",
+      "bullets": [
+        "Two tiers keep pens, sticky notes and small devices within reach on a crowded desk.",
+        "9.4 in (24 cm) wide, 4.7 in (12 cm) deep and 7.1 in (18 cm) tall — it takes vertical space, not floor space.",
+        "Bamboo build in a natural finish, light enough to move with one hand (1.98 lb / 900 g).",
+        "Set includes one rack and one instruction sheet; no batteries required.",
+        "Slots fit under most monitors, so the screen stays unobstructed."
+      ],
+      "description": "A 2-tier bamboo rack sized for narrow desks: 9.4 in (24 cm) wide, 4.7 in (12 cm) deep and 7.1 in (18 cm) tall. It holds stationery, cables and small devices on two levels, so the flat part of the desk stays clear. The set contains one rack and one instruction sheet.",
+      "keywords": [
+        "desk organizer",
+        "bamboo desk shelf",
+        "small desk storage",
+        "2-tier organizer",
+        "monitor stand shelf"
+      ],
+      "script": null
+    },
+    "claim_evidence": [
+      {
+        "field": "title",
+        "span": "9.4 in (24 cm)",
+        "fact_ids": [
+          "fact-17"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "title",
+        "span": "Bamboo",
+        "fact_ids": [
+          "fact-05"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "title",
+        "span": "2-Tier",
+        "fact_ids": [
+          "fact-20"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "description",
+        "span": "9.4 in (24 cm)",
+        "fact_ids": [
+          "fact-17"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "description",
+        "span": "4.7 in (12 cm)",
+        "fact_ids": [
+          "fact-18"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "description",
+        "span": "7.1 in (18 cm)",
+        "fact_ids": [
+          "fact-19"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "bullets[1]",
+        "span": "4.7 in (12 cm)",
+        "fact_ids": [
+          "fact-18"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "bullets[1]",
+        "span": "7.1 in (18 cm)",
+        "fact_ids": [
+          "fact-19"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "bullets[2]",
+        "span": "1.98 lb / 900 g",
+        "fact_ids": [
+          "fact-21"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "bullets[2]",
+        "span": "Bamboo",
+        "fact_ids": [
+          "fact-05"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[3]",
+        "span": "one rack and one instruction sheet",
+        "fact_ids": [
+          "fact-23"
+        ],
+        "derivation": "translate"
+      },
+      {
+        "field": "bullets[3]",
+        "span": "no batteries required",
+        "fact_ids": [
+          "fact-24"
+        ],
+        "derivation": "direct"
+      }
+    ],
+    "strategy_notes": [],
+    "warnings": [
+      "关键词未使用真实搜索量数据，仅为建议",
+      "“under most monitors” 未由实拍尺寸验证，演示前请人工确认"
+    ],
+    "status": "needs_review",
+    "prompt_version": "platform-content-writer@0.1",
+    "model": "offline-writer@1"
+  },
+  "checks": [
+    {
+      "check_id": "chk-hard-1",
+      "target_type": "artifact",
+      "target_id": "art-sku-demo-01-amazon-us",
+      "layer": "hard",
+      "rule_id": "amz-us-title-len",
+      "severity": "pass",
+      "field": "title",
+      "quote": "Bamboo Desk Organizer, 2-Tier, 9.4 in (24 cm) Wide, Compact Shelf for Small Desks",
+      "problem": "标题 81 字符，未超过 200",
+      "missing_evidence": null,
+      "suggestion": null
+    },
+    {
+      "check_id": "chk-hard-2",
+      "target_type": "artifact",
+      "target_id": "art-sku-demo-01-amazon-us",
+      "layer": "hard",
+      "rule_id": "amz-us-unit-format",
+      "severity": "pass",
+      "field": "title",
+      "quote": "Bamboo Desk Organizer, 2-Tier, 9.4 in (24 cm) Wide, Compact Shelf for Small Desks",
+      "problem": "美国站已使用英寸/磅，并保留厘米括号",
+      "missing_evidence": null,
+      "suggestion": null
+    },
+    {
+      "check_id": "chk-sem-1",
+      "target_type": "artifact",
+      "target_id": "art-sku-demo-01-amazon-us",
+      "layer": "semantic",
+      "rule_id": "semantic-keyword-volume",
+      "severity": "info_missing",
+      "field": "keywords",
+      "quote": "desk organizer / bamboo desk shelf / small desk storage",
+      "problem": "关键词未使用真实搜索量数据，只能作为建议",
+      "missing_evidence": "目标站点的关键词工具数据（ABA / 关键词规划师）",
+      "suggestion": "答辩时明确说这是建议而非选词结论"
+    }
+  ],
+  "revised": {
+    "artifact_id": "art-sku-demo-01-amazon-us",
+    "product_id": "sku-demo-01",
+    "product_version": 1,
+    "brief_id": "brief-sku-demo-01-us",
+    "platform": "amazon",
+    "market": "US",
+    "locale": "en-US",
+    "version": 2,
+    "fields": {
+      "title": "Bamboo Desk Organizer, 2-Tier, 9.4 in (24 cm) Wide, Compact Shelf for Small Desks",
+      "bullets": [
+        "Two tiers keep pens, sticky notes and small devices within reach on a crowded desk.",
+        "9.4 in (24 cm) wide, 4.7 in (12 cm) deep and 7.1 in (18 cm) tall — it takes vertical space, not floor space.",
+        "Bamboo build in a natural finish, light enough to move with one hand (1.98 lb / 900 g).",
+        "Set includes one rack and one instruction sheet; no batteries required.",
+        "Slots fit under most monitors, so the screen stays unobstructed."
+      ],
+      "description": "A 2-tier bamboo rack sized for narrow desks: 9.4 in (24 cm) wide, 4.7 in (12 cm) deep and 7.1 in (18 cm) tall. It holds stationery, cables and small devices on two levels, so the flat part of the desk stays clear. The set contains one rack and one instruction sheet.",
+      "keywords": [
+        "desk organizer",
+        "bamboo desk shelf",
+        "small desk storage",
+        "2-tier organizer",
+        "monitor stand shelf"
+      ],
+      "script": null
+    },
+    "claim_evidence": [
+      {
+        "field": "title",
+        "span": "9.4 in (24 cm)",
+        "fact_ids": [
+          "fact-17"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "title",
+        "span": "Bamboo",
+        "fact_ids": [
+          "fact-05"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "title",
+        "span": "2-Tier",
+        "fact_ids": [
+          "fact-20"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "description",
+        "span": "9.4 in (24 cm)",
+        "fact_ids": [
+          "fact-17"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "description",
+        "span": "4.7 in (12 cm)",
+        "fact_ids": [
+          "fact-18"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "description",
+        "span": "7.1 in (18 cm)",
+        "fact_ids": [
+          "fact-19"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "bullets[1]",
+        "span": "4.7 in (12 cm)",
+        "fact_ids": [
+          "fact-18"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "bullets[1]",
+        "span": "7.1 in (18 cm)",
+        "fact_ids": [
+          "fact-19"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "bullets[2]",
+        "span": "1.98 lb / 900 g",
+        "fact_ids": [
+          "fact-21"
+        ],
+        "derivation": "unit_convert"
+      },
+      {
+        "field": "bullets[2]",
+        "span": "Bamboo",
+        "fact_ids": [
+          "fact-05"
+        ],
+        "derivation": "direct"
+      },
+      {
+        "field": "bullets[3]",
+        "span": "one rack and one instruction sheet",
+        "fact_ids": [
+          "fact-23"
+        ],
+        "derivation": "translate"
+      },
+      {
+        "field": "bullets[3]",
+        "span": "no batteries required",
+        "fact_ids": [
+          "fact-24"
+        ],
+        "derivation": "direct"
+      }
+    ],
+    "strategy_notes": [],
+    "warnings": [
+      "关键词未使用真实搜索量数据，仅为建议",
+      "“under most monitors” 未由实拍尺寸验证，演示前请人工确认"
+    ],
+    "status": "needs_review",
+    "prompt_version": "platform-content-writer@0.1",
+    "model": "offline-writer@1"
+  }
+}

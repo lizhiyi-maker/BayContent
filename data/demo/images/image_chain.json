@@ -1,0 +1,53 @@
+{
+  "source": "photo-01.png（商品图）",
+  "source_is_mock": false,
+  "market": "US",
+  "cutout": {
+    "width": 1536,
+    "height": 1536,
+    "png_bytes": 2138650,
+    "mask_bytes": 10565
+  },
+  "white_main": {
+    "provider": "pillow",
+    "model_version": "local-white-main@1.0",
+    "latency_ms": 189,
+    "fill_ratio": 0.9,
+    "prompt": "pure white background (#FFFFFF), product centered and upright, no text, no watermark, no shadow; fill ratio 0.9",
+    "png_bytes": 600999
+  },
+  "scenes": [
+    {
+      "file": "scene-01.png",
+      "seed": 7,
+      "provider": "pillow",
+      "latency_ms": 284,
+      "cost_usd": 0.0,
+      "prompt": "bright home office desk with a laptop and an external monitor, morning daylight, neutral wall, shallow depth of field; only the background and environment change, the product itself stays unchanged",
+      "fidelity": {
+        "ssim": 0.9981,
+        "delta_e": 1.403,
+        "passed": true,
+        "findings": [
+          "离线模式：只做几何与色彩保真，未做 OCR / 视觉语义复核"
+        ]
+      }
+    },
+    {
+      "file": "scene-02.png",
+      "seed": 8,
+      "provider": "pillow",
+      "latency_ms": 278,
+      "cost_usd": 0.0,
+      "prompt": "bright home office desk with a laptop and an external monitor, morning daylight, neutral wall, shallow depth of field; only the background and environment change, the product itself stays unchanged",
+      "fidelity": {
+        "ssim": 0.9981,
+        "delta_e": 1.403,
+        "passed": true,
+        "findings": [
+          "离线模式：只做几何与色彩保真，未做 OCR / 视觉语义复核"
+        ]
+      }
+    }
+  ]
+}

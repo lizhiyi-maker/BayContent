@@ -1,0 +1,167 @@
+{
+  "$defs": {
+    "JobNode": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "done",
+            "failed",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "attempts": {
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "name",
+        "target",
+        "status",
+        "attempts"
+      ],
+      "title": "JobNode",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "enum": [
+            "amazon",
+            "tiktok_shop"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
+        "market": {
+          "enum": [
+            "US",
+            "JP"
+          ],
+          "title": "Market",
+          "type": "string"
+        }
+      },
+      "required": [
+        "platform",
+        "market"
+      ],
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "content",
+        "image"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "product_id": {
+      "title": "Product Id",
+      "type": "string"
+    },
+    "product_version": {
+      "minimum": 1,
+      "title": "Product Version",
+      "type": "integer"
+    },
+    "targets": {
+      "items": {
+        "$ref": "#/$defs/Target"
+      },
+      "title": "Targets",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "needs_input",
+        "needs_review",
+        "approved",
+        "exported",
+        "failed",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/JobNode"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "heartbeat_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Heartbeat At"
+    }
+  },
+  "required": [
+    "job_id",
+    "kind",
+    "product_id",
+    "product_version",
+    "targets",
+    "status",
+    "idempotency_key",
+    "created_at"
+  ],
+  "title": "Job",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "image_id": {
+      "title": "Image Id",
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "product_reference",
+        "mask"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "storage_path": {
+      "title": "Storage Path",
+      "type": "string"
+    },
+    "width": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Width"
+    },
+    "height": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Height"
+    }
+  },
+  "required": [
+    "image_id",
+    "role",
+    "storage_path"
+  ],
+  "title": "ProductImage",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

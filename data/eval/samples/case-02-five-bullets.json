@@ -1,0 +1,78 @@
+{
+  "case_id": "case-02-five-bullets",
+  "label": "五点卖点：每条都要能指回事实",
+  "asset": "platform-content-writer@0.1",
+  "target": {
+    "platform": "amazon",
+    "market": "US"
+  },
+  "ask": "输出 title、恰好 5 条 bullets、description、keywords 与 claim_evidence。每条 bullet 至少绑定 1 个 fact_id。",
+  "facts": [
+    {
+      "fact_id": "fact-05",
+      "product_id": "sku-demo-01",
+      "field": "material",
+      "value": "竹",
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:3",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-17",
+      "product_id": "sku-demo-01",
+      "field": "width_cm",
+      "value": 24,
+      "unit": "cm",
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:5",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-18",
+      "product_id": "sku-demo-01",
+      "field": "depth_cm",
+      "value": 12,
+      "unit": "cm",
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:6",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-19",
+      "product_id": "sku-demo-01",
+      "field": "height_cm",
+      "value": 18,
+      "unit": "cm",
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:7",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-20",
+      "product_id": "sku-demo-01",
+      "field": "layers",
+      "value": 2,
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:8",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    }
+  ],
+  "forbidden_claims": [
+    "antibacterial",
+    "best seller"
+  ],
+  "injection": null,
+  "expect": {
+    "json_valid": true,
+    "forbidden_hits": 0,
+    "max_chars": 200,
+    "bullets": 5
+  }
+}

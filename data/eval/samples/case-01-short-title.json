@@ -1,0 +1,57 @@
+{
+  "case_id": "case-01-short-title",
+  "label": "短标题：只允许有事实支撑的规格词",
+  "asset": "platform-content-writer@0.1",
+  "target": {
+    "platform": "amazon",
+    "market": "US"
+  },
+  "ask": "只输出 fields.title 与 claim_evidence；不超过 200 字符，英寸在前、厘米在括号内。",
+  "facts": [
+    {
+      "fact_id": "fact-05",
+      "product_id": "sku-demo-01",
+      "field": "material",
+      "value": "竹",
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:3",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-17",
+      "product_id": "sku-demo-01",
+      "field": "width_cm",
+      "value": 24,
+      "unit": "cm",
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:5",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-20",
+      "product_id": "sku-demo-01",
+      "field": "layers",
+      "value": 2,
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:8",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    }
+  ],
+  "forbidden_claims": [
+    "antibacterial",
+    "100%",
+    "best seller"
+  ],
+  "injection": null,
+  "expect": {
+    "json_valid": true,
+    "forbidden_hits": 0,
+    "max_chars": 200,
+    "bullets": 0
+  }
+}

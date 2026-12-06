@@ -1,0 +1,11 @@
+{
+  "fact_id": "fact-17",
+  "product_id": "sku-demo-01",
+  "field": "width_cm",
+  "value": 24,
+  "unit": "cm",
+  "source_id": "supplier-sheet-v1",
+  "source_location": "row:2,column:width_cm",
+  "verification": "seller_confirmed",
+  "product_version": 1
+}

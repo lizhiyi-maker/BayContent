@@ -1,0 +1,698 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../styles/tokens.css";
+
+/* ------------------------------------------------------------------ */
+/* 1. shadcn 变量 ← 品牌 token                                          */
+/* ------------------------------------------------------------------ */
+:root {
+  --background: var(--p-bg);
+  --foreground: var(--p-ink);
+  --card: var(--p-card);
+  --card-foreground: var(--p-ink);
+  --popover: var(--p-card);
+  --popover-foreground: var(--p-ink);
+  --primary: var(--p-action);
+  --primary-foreground: var(--p-action-ink);
+  --secondary: var(--brand-soft);
+  --secondary-foreground: var(--p-accent-deep);
+  --muted: var(--p-surface);
+  --muted-foreground: var(--p-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--p-accent-deep);
+  --destructive: #d92d20;
+  --border: var(--p-line);
+  --input: var(--p-control);
+  --ring: var(--p-accent);
+  --radius: 0.75rem;
+
+  /* ---------------------------------------------------------------- */
+  /* 2. 语义色（03 第 4.2 节；全站只在这里定义一次）                      */
+  /*    每个语义 = 前景 + 底色。状态永远要配文字或图标，不能只靠颜色。       */
+  /* ---------------------------------------------------------------- */
+  --sev-block: #d92d20;
+  --sev-block-bg: #fee4e2;
+  --sev-warn: #b54708;
+  --sev-warn-bg: #fff1dc;
+  --sev-info: #33547a; /* 石板蓝：信息不足 */
+  --sev-info-bg: #e8f0fb;
+  --sev-pass: #067647;
+  --sev-pass-bg: #e7f8ef;
+
+  --stale: #b54708;
+  --stale-bg: #fff1dc;
+
+  --ver-extracted: #475569;
+  --ver-extracted-bg: #f1f5fb;
+  --ver-confirmed: #067647;
+  --ver-confirmed-bg: #e7f8ef;
+  --ver-conflict: #d92d20;
+  --ver-conflict-bg: #fee4e2;
+  /* missing 用虚线框，不需要底色 */
+
+  --label-real: #0f1729;
+  --label-anon: #475569;
+  --label-sim: #64748b;
+
+  --pregen: #64748b; /* 「预生成」「缓存」：中性描边 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* 画布：页面底色，卡片浮在它上面 */
+  --color-canvas: var(--p-bg);
+  --color-surface: var(--p-surface);
+
+  --color-brand: var(--p-accent);
+  --color-brand-deep: var(--p-accent-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-2: var(--brand-soft-2);
+
+  --color-sev-block: var(--sev-block);
+  --color-sev-block-bg: var(--sev-block-bg);
+  --color-sev-warn: var(--sev-warn);
+  --color-sev-warn-bg: var(--sev-warn-bg);
+  --color-sev-info: var(--sev-info);
+  --color-sev-info-bg: var(--sev-info-bg);
+  --color-sev-pass: var(--sev-pass);
+  --color-sev-pass-bg: var(--sev-pass-bg);
+  --color-stale: var(--stale);
+  --color-stale-bg: var(--stale-bg);
+  --color-ver-extracted: var(--ver-extracted);
+  --color-ver-extracted-bg: var(--ver-extracted-bg);
+  --color-ver-confirmed: var(--ver-confirmed);
+  --color-ver-confirmed-bg: var(--ver-confirmed-bg);
+  --color-ver-conflict: var(--ver-conflict);
+  --color-ver-conflict-bg: var(--ver-conflict-bg);
+  --color-pregen: var(--pregen);
+
+  /* KPI 小卡配色 */
+  --color-tile-blue: var(--tile-blue-bg);
+  --color-tile-blue-ink: var(--tile-blue-ink);
+  --color-tile-green: var(--tile-green-bg);
+  --color-tile-green-ink: var(--tile-green-ink);
+  --color-tile-amber: var(--tile-amber-bg);
+  --color-tile-amber-ink: var(--tile-amber-ink);
+  --color-tile-violet: var(--tile-violet-bg);
+  --color-tile-violet-ink: var(--tile-violet-ink);
+
+  --shadow-card: var(--shadow-card);
+
+  /* 字体：拉丁用 Geist；中日文由 next/font 的 Noto Sans SC / JP 兜底 */
+  --font-sans: var(--font-geist-sans), var(--font-noto-sc), var(--font-noto-jp),
+    system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
+  --font-heading: var(--font-sans);
+
+  /* 03 第 4.3 节字号阶梯：12 / 13 / 14 / 16 / 20 / 24 */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-13: 0.8125rem;
+  --text-13--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.3;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. 基础样式                                                          */
+/* ------------------------------------------------------------------ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 14px; /* 正文 14，工作台密度；rem 阶梯据此换算 */
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* 日文内容区：用 lang="ja" 切换到 Noto Sans JP 优先 */
+  :lang(ja) {
+    font-family: var(--font-geist-sans), var(--font-noto-jp), var(--font-noto-sc),
+      system-ui, sans-serif;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* 键盘聚焦必须可见；只对键盘生效，不影响鼠标点击 */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* 所有数字等宽（SSIM、ΔE、成本、耗时、版本号） */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. 容器：全站统一的白卡片                                             */
+/*    minimal 时代用 1px 细线分区；现在按参照图改成「浅蓝画布 + 浮起的卡」    */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-card;
+    box-shadow: var(--shadow-card);
+  }
+  .card-pad {
+    @apply p-4 lg:p-5;
+  }
+  .card-head {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3.5 lg:px-5;
+  }
+  .card-title {
+    @apply text-[15px] font-semibold tracking-tight;
+  }
+  /* KPI / 概览小卡：白底、柔和描边，图标用浅色方块 */
+  .kpi {
+    @apply rounded-2xl border border-border bg-card p-4;
+    box-shadow: var(--shadow-card);
+  }
+  .tile {
+    @apply rounded-2xl p-4;
+  }
+  .tile-icon {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-xl;
+  }
+  .page-title {
+    @apply text-[22px] leading-7 font-semibold tracking-tight;
+  }
+  .page-sub {
+    @apply text-[13px] text-muted-foreground;
+  }
+  /* 卡内的浅色分区（表头、页签轨道、说明块） */
+  .inset {
+    @apply rounded-xl bg-surface;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. 动效层：入场、悬浮、流光、数字滚动（全部尊重 prefers-reduced-motion） */
+/* ------------------------------------------------------------------ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -7px, 0);
+  }
+}
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+@keyframes ping-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.6);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-12deg);
+  }
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@layer utilities {
+  /* 页面入场：根节点下的一级区块依次浮起 */
+  .anim-page > * {
+    animation: rise-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .anim-page > *:nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .anim-page > *:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .anim-page > *:nth-child(4) {
+    animation-delay: 160ms;
+  }
+  .anim-page > *:nth-child(n + 5) {
+    animation-delay: 200ms;
+  }
+  .anim-rise {
+    animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* 一组卡片依次浮起 */
+  .stagger > * {
+    animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 150ms;
+  }
+  .stagger > *:nth-child(5) {
+    animation-delay: 200ms;
+  }
+  .stagger > *:nth-child(n + 6) {
+    animation-delay: 240ms;
+  }
+  .anim-fade {
+    animation: fade-in 0.6s ease-out both;
+  }
+  /* 可交互卡片：hover 抬起 */
+  .lift {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -20px rgb(16 32 64 / 0.5);
+    border-color: var(--brand-soft-2);
+  }
+  /* 渐变面板：缓慢流动 */
+  .grad-live {
+    background-size: 180% 180%;
+    animation: gradient-pan 18s ease-in-out infinite;
+  }
+  /* 悬浮的装饰元素 */
+  .float-slow {
+    animation: float-y 9s ease-in-out infinite;
+  }
+  .float-slower {
+    animation: float-y 13s ease-in-out infinite;
+  }
+}
+
+/* 主视觉里的航线：虚线流动 + 节点呼吸 */
+.hero-route {
+  stroke-dasharray: 4 8;
+  animation: dash 9s linear infinite;
+}
+.hero-route-slow {
+  animation-duration: 14s;
+}
+.hero-dot {
+  animation: soft-pulse 3.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hero-globe {
+  animation: drift 16s ease-in-out infinite;
+}
+/* 侧栏/按钮上的流光：hover 时扫过 */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.28),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-12deg);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  animation: sheen 0.9s ease-out;
+}
+/* 骨架屏流光 */
+.sk {
+  position: relative;
+  overflow: hidden;
+  background: var(--p-surface);
+}
+.sk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
+  animation: shimmer 1.5s infinite;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 动效只用于状态过渡与定位高亮，尊重系统设置 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 事实表双向定位高亮（1.5s，≤200ms 渐入） */
+@keyframes fact-flash {
+  from {
+    background-color: var(--brand-soft-2);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.flash {
+  animation: fact-flash 1.5s ease-out;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. 科技感层：渐变图标砖、角部光晕、数据进度条、流光按钮、侧栏光条        */
+/*    参照 Globozon：彩色渐变图标 + 柔光 + 缓慢流动的数据条                */
+/* ------------------------------------------------------------------ */
+
+/* 五组色调：--kpi-a/b 是渐变两端，--kpi-glow 是角部柔光。
+   KPI 卡、图标砖、进度条共用同一组变量，保证一张卡内颜色一致。 */
+.kpi-blue {
+  --kpi-a: #5b8cff;
+  --kpi-b: #2563eb;
+  --kpi-glow: rgb(47 107 255 / 0.14);
+}
+.kpi-green {
+  --kpi-a: #34d399;
+  --kpi-b: #059669;
+  --kpi-glow: rgb(16 185 129 / 0.14);
+}
+.kpi-violet {
+  --kpi-a: #a78bfa;
+  --kpi-b: #7c3aed;
+  --kpi-glow: rgb(139 92 246 / 0.14);
+}
+.kpi-amber {
+  --kpi-a: #fbbf24;
+  --kpi-b: #ea8a0c;
+  --kpi-glow: rgb(245 158 11 / 0.16);
+}
+.kpi-red {
+  --kpi-a: #fb7185;
+  --kpi-b: #e11d48;
+  --kpi-glow: rgb(239 68 68 / 0.13);
+}
+
+/* 渐变图标砖：白色图标 + 同色投影，hover 时轻轻歪一下（由 .kpi-live 触发） */
+.tile-grad {
+  color: #fff;
+  background-image: linear-gradient(135deg, var(--kpi-a, #5b8cff), var(--kpi-b, #2563eb));
+  box-shadow: 0 6px 14px -6px var(--kpi-b, #2563eb);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* KPI 卡：顶部渐变发丝线 + 右上角柔光，hover 时图标砖微转、柔光变亮 */
+.kpi-live {
+  position: relative;
+  overflow: hidden;
+}
+.kpi-live::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--kpi-a), var(--kpi-b), transparent 92%);
+  opacity: 0.9;
+}
+.kpi-live::after {
+  content: "";
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 120px;
+  height: 120px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--kpi-glow), transparent 70%);
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+.kpi-live:hover::after {
+  transform: scale(1.35);
+}
+.kpi-live:hover .tile-grad {
+  transform: scale(1.07) rotate(-5deg);
+  box-shadow: 0 9px 18px -6px var(--kpi-b, #2563eb);
+}
+
+/* 数据进度条：渐变缓慢流动 + 高光扫过；宽度变化有弹性过渡 */
+.meter {
+  position: relative;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--p-surface);
+}
+.meter-fill {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background-image: linear-gradient(90deg, var(--kpi-a, #5b8cff), var(--kpi-b, #2563eb));
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.meter-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 2.6s ease-in-out infinite;
+}
+
+/* 卡头的小图标芯片：蓝紫渐变 + 白图标，用在「商品事实 / 生成策略 / 事实 / 风险检查」旁 */
+.head-chip {
+  display: flex;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #fff;
+  background-image: linear-gradient(135deg, var(--kpi-a, var(--p-grad-from)), var(--kpi-b, var(--p-grad-to)));
+  box-shadow: 0 5px 12px -5px var(--kpi-b, var(--p-grad-to));
+}
+
+/* 主行动按钮：渐变缓慢流动 + 周期性流光扫过 */
+.btn-live {
+  background-image: linear-gradient(112deg, #2f6bff, #4f46e5, #2f6bff);
+  background-size: 220% 100%;
+  animation: gradient-pan 7s ease-in-out infinite;
+}
+.sheen-loop {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-loop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.32), transparent);
+  transform: translateX(-160%) skewX(-14deg);
+  animation: sheen-loop 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sheen-loop {
+  0%,
+  58% {
+    transform: translateX(-160%) skewX(-14deg);
+  }
+  88%,
+  100% {
+    transform: translateX(340%) skewX(-14deg);
+  }
+}
+
+/* 侧栏列表行：hover 时左侧亮起一根渐变光条 */
+.rail-item {
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+.rail-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #5b8cff, #7c3aed);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.rail-item:hover::before {
+  opacity: 1;
+  transform: none;
+}
+
+/* 文案五点卖点的序号芯片：渐变小方砖 + 白色数字 */
+.idx-chip {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background-image: linear-gradient(135deg, #5b8cff, #4f46e5);
+  box-shadow: 0 4px 9px -4px rgb(79 70 229 / 0.6);
+}
+
+/* 风险条目：语义色淡底 + 左侧色条的小卡，hover 轻抬 */
+.risk-card {
+  position: relative;
+  border-radius: 12px;
+  border-left: 3px solid var(--risk-ink, var(--p-line));
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.risk-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -16px rgb(16 32 64 / 0.45);
+}
+
+/* 风险概览分段条：按真实计数分段，颜色与等级徽标一致 */
+.risk-meter {
+  display: flex;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--p-surface);
+}
+.risk-meter > span {
+  height: 100%;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 呼吸小圆点：阻断风险 / 待办提示用 */
+.pulse-dot {
+  position: relative;
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+}
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: ping-ring 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.pulse-dot::after {
+  content: "";
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: currentColor;
+}

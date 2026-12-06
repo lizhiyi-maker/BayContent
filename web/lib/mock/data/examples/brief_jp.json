@@ -1,0 +1,52 @@
+{
+  "brief_id": "brief-002",
+  "product_id": "sku-demo-01",
+  "product_version": 1,
+  "platform": "amazon",
+  "market": "JP",
+  "locale": "ja-JP",
+  "audience_hypothesis": "ワンルーム・狭いデスクで在宅勤務する人",
+  "scenarios": [
+    {
+      "text": "省スペース",
+      "basis": "insight",
+      "ref": "ins-03",
+      "status": "hypothesis"
+    },
+    {
+      "text": "モニター下のすき間を使う",
+      "basis": "insight",
+      "ref": "ins-02",
+      "status": "hypothesis"
+    },
+    {
+      "text": "タイトルは大詞＋規格＋シーンで区切る",
+      "basis": "market_convention",
+      "ref": null,
+      "status": "validated"
+    }
+  ],
+  "terminology": [
+    {
+      "zh": "收纳架",
+      "target": "収納ラック",
+      "source": "brand_glossary"
+    },
+    {
+      "zh": "两层",
+      "target": "2段",
+      "source": "brand_glossary"
+    }
+  ],
+  "units": "metric",
+  "tone": "簡潔・実用重視、断定表現を避ける",
+  "forbidden_claims": [
+    "抗菌",
+    "99.9%",
+    "治療"
+  ],
+  "uncertainties": [
+    "「省スペース」は知乎の仮説で、日本站の評論による裏付けはまだ無い"
+  ],
+  "image_scene_prompt": "compact Japanese apartment desk by a window, low monitor stand, warm indoor light, tatami-free modern room; do not alter the product itself"
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baycontent-ai"
+version = "0.1.0"
+description = "BayContent 的纯函数 AI 能力包（C 负责）"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6", "pillow>=10.0", "numpy>=1.26", "openpyxl>=3.1.5,<4", "defusedxml>=0.7.1,<1"]
+
+[tool.setuptools]
+packages = ["ai"]
+
+[tool.setuptools.package-data]
+ai = ["*.swift"]
+
+[tool.pytest.ini_options]
+testpaths = ["ai/tests"]
+pythonpath = ["."]

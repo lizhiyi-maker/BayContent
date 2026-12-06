@@ -1,0 +1,139 @@
+{
+  "originals": [
+    {
+      "image_id": "photo-01",
+      "role": "product_reference",
+      "storage_path": "images/sku-demo-01/photo-01.jpg",
+      "width": null,
+      "height": null
+    }
+  ],
+  "candidates": [
+    {
+      "image_id": "img-301",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "kind": "white_main",
+      "platform": "amazon",
+      "market": "US",
+      "source_image_id": "photo-01",
+      "mask_id": "mask-01",
+      "provider": "rembg",
+      "model_version": "u2net",
+      "prompt": "white background only",
+      "negative_prompt": null,
+      "seed": null,
+      "cost_usd": 0.0,
+      "latency_ms": 1200,
+      "storage_path": "images/sku-demo-01/img-301.png",
+      "fidelity": {
+        "ssim": 0.995,
+        "delta_e": 0.4,
+        "vlm_findings": [],
+        "passed": true,
+        "thresholds": {
+          "ssim_min": 0.95,
+          "delta_e_max": 3.0
+        }
+      },
+      "depends_on_facts": [],
+      "status": "candidate"
+    },
+    {
+      "image_id": "img-302",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "kind": "scene",
+      "platform": "amazon",
+      "market": "JP",
+      "source_image_id": "photo-01",
+      "mask_id": "mask-01",
+      "provider": "provider_a",
+      "model_version": "v1",
+      "prompt": "compact Japanese desk by a window",
+      "negative_prompt": "no text, no extra objects",
+      "seed": 1234,
+      "cost_usd": 0.04,
+      "latency_ms": 18000,
+      "storage_path": "images/sku-demo-01/img-302.png",
+      "fidelity": {
+        "ssim": 0.972,
+        "delta_e": 2.1,
+        "vlm_findings": [],
+        "passed": true,
+        "thresholds": {
+          "ssim_min": 0.95,
+          "delta_e_max": 3.0
+        }
+      },
+      "depends_on_facts": [],
+      "status": "candidate"
+    },
+    {
+      "image_id": "img-303",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "kind": "scene",
+      "platform": "amazon",
+      "market": "JP",
+      "source_image_id": "photo-01",
+      "mask_id": "mask-01",
+      "provider": "provider_b",
+      "model_version": "v2",
+      "prompt": "compact Japanese desk by a window",
+      "negative_prompt": "no text, no extra objects",
+      "seed": 1234,
+      "cost_usd": 0.05,
+      "latency_ms": 26000,
+      "storage_path": "images/sku-demo-01/img-303.png",
+      "fidelity": {
+        "ssim": 0.91,
+        "delta_e": 2.1,
+        "vlm_findings": [
+          "商品层级由 2 层变为 3 层，与实拍不符"
+        ],
+        "passed": false,
+        "thresholds": {
+          "ssim_min": 0.95,
+          "delta_e_max": 3.0
+        }
+      },
+      "depends_on_facts": [],
+      "status": "blocked"
+    },
+    {
+      "image_id": "img-304",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "kind": "infographic",
+      "platform": "amazon",
+      "market": "US",
+      "source_image_id": "img-301",
+      "mask_id": null,
+      "provider": "pillow",
+      "model_version": "template-dimension-v1",
+      "prompt": "dimension lines rendered by code",
+      "negative_prompt": null,
+      "seed": null,
+      "cost_usd": 0.0,
+      "latency_ms": 800,
+      "storage_path": "images/sku-demo-01/img-304.png",
+      "fidelity": {
+        "ssim": 0.99,
+        "delta_e": 0.3,
+        "vlm_findings": [],
+        "passed": true,
+        "thresholds": {
+          "ssim_min": 0.95,
+          "delta_e_max": 3.0
+        }
+      },
+      "depends_on_facts": [
+        "fact-17",
+        "fact-18",
+        "fact-19"
+      ],
+      "status": "candidate"
+    }
+  ]
+}

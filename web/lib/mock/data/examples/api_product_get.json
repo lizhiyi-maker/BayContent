@@ -1,0 +1,412 @@
+{
+  "product": {
+    "product_id": "sku-demo-01",
+    "name": "竹制两层桌面收纳架",
+    "category": "home_storage",
+    "product_version": 1,
+    "unknown_fields": [
+      "load_capacity_kg"
+    ],
+    "prohibited_claims": [
+      "抗菌",
+      "环保认证",
+      "治疗颈椎病"
+    ],
+    "created_at": "2026-12-02T10:00:00"
+  },
+  "facts": [
+    {
+      "fact_id": "fact-05",
+      "product_id": "sku-demo-01",
+      "field": "material",
+      "value": "竹",
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:material",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-06",
+      "product_id": "sku-demo-01",
+      "field": "color",
+      "value": "原木色",
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:color",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-17",
+      "product_id": "sku-demo-01",
+      "field": "width_cm",
+      "value": 24,
+      "unit": "cm",
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:width_cm",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-18",
+      "product_id": "sku-demo-01",
+      "field": "depth_cm",
+      "value": 12,
+      "unit": "cm",
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:depth_cm",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-19",
+      "product_id": "sku-demo-01",
+      "field": "height_cm",
+      "value": 18,
+      "unit": "cm",
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:height_cm",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-20",
+      "product_id": "sku-demo-01",
+      "field": "layers",
+      "value": 2,
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:layers",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-21",
+      "product_id": "sku-demo-01",
+      "field": "weight_g",
+      "value": 900,
+      "unit": "g",
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:weight_g",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-23",
+      "product_id": "sku-demo-01",
+      "field": "package_contents",
+      "value": "本体1台、説明書1枚",
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:package_contents",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-24",
+      "product_id": "sku-demo-01",
+      "field": "battery_required",
+      "value": false,
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:battery_required",
+      "verification": "seller_confirmed",
+      "product_version": 1
+    },
+    {
+      "fact_id": "fact-26",
+      "product_id": "sku-demo-01",
+      "field": "load_capacity_kg",
+      "value": null,
+      "unit": null,
+      "source_id": "supplier-sheet-v1",
+      "source_location": "row:2,column:load_capacity",
+      "verification": "missing",
+      "product_version": 1
+    }
+  ],
+  "images": {
+    "originals": [
+      {
+        "image_id": "photo-01",
+        "role": "product_reference",
+        "storage_path": "images/sku-demo-01/photo-01.jpg",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "image_id": "mask-01",
+        "role": "mask",
+        "storage_path": "images/sku-demo-01/mask-01.png",
+        "width": null,
+        "height": null
+      }
+    ],
+    "candidates": [
+      {
+        "image_id": "img-301",
+        "product_id": "sku-demo-01",
+        "product_version": 1,
+        "kind": "white_main",
+        "platform": "amazon",
+        "market": "US",
+        "source_image_id": "photo-01",
+        "mask_id": "mask-01",
+        "provider": "rembg",
+        "model_version": "u2net",
+        "prompt": "white background only",
+        "negative_prompt": null,
+        "seed": null,
+        "cost_usd": 0.0,
+        "latency_ms": 1200,
+        "storage_path": "images/sku-demo-01/img-301.png",
+        "fidelity": {
+          "ssim": 0.995,
+          "delta_e": 0.4,
+          "vlm_findings": [],
+          "passed": true,
+          "thresholds": {
+            "ssim_min": 0.95,
+            "delta_e_max": 3.0
+          }
+        },
+        "depends_on_facts": [],
+        "status": "candidate"
+      },
+      {
+        "image_id": "img-302",
+        "product_id": "sku-demo-01",
+        "product_version": 1,
+        "kind": "scene",
+        "platform": "amazon",
+        "market": "JP",
+        "source_image_id": "photo-01",
+        "mask_id": "mask-01",
+        "provider": "provider_a",
+        "model_version": "v1",
+        "prompt": "compact Japanese desk by a window",
+        "negative_prompt": "no text, no extra objects",
+        "seed": 1234,
+        "cost_usd": 0.04,
+        "latency_ms": 18000,
+        "storage_path": "images/sku-demo-01/img-302.png",
+        "fidelity": {
+          "ssim": 0.972,
+          "delta_e": 2.1,
+          "vlm_findings": [],
+          "passed": true,
+          "thresholds": {
+            "ssim_min": 0.95,
+            "delta_e_max": 3.0
+          }
+        },
+        "depends_on_facts": [],
+        "status": "candidate"
+      },
+      {
+        "image_id": "img-303",
+        "product_id": "sku-demo-01",
+        "product_version": 1,
+        "kind": "scene",
+        "platform": "amazon",
+        "market": "JP",
+        "source_image_id": "photo-01",
+        "mask_id": "mask-01",
+        "provider": "provider_b",
+        "model_version": "v2",
+        "prompt": "compact Japanese desk by a window",
+        "negative_prompt": "no text, no extra objects",
+        "seed": 1234,
+        "cost_usd": 0.05,
+        "latency_ms": 26000,
+        "storage_path": "images/sku-demo-01/img-303.png",
+        "fidelity": {
+          "ssim": 0.91,
+          "delta_e": 2.1,
+          "vlm_findings": [
+            "商品层级由 2 层变为 3 层，与实拍不符"
+          ],
+          "passed": false,
+          "thresholds": {
+            "ssim_min": 0.95,
+            "delta_e_max": 3.0
+          }
+        },
+        "depends_on_facts": [],
+        "status": "blocked"
+      },
+      {
+        "image_id": "img-304",
+        "product_id": "sku-demo-01",
+        "product_version": 1,
+        "kind": "infographic",
+        "platform": "amazon",
+        "market": "US",
+        "source_image_id": "img-301",
+        "mask_id": null,
+        "provider": "pillow",
+        "model_version": "template-dimension-v1",
+        "prompt": "dimension lines rendered by code",
+        "negative_prompt": null,
+        "seed": null,
+        "cost_usd": 0.0,
+        "latency_ms": 800,
+        "storage_path": "images/sku-demo-01/img-304.png",
+        "fidelity": {
+          "ssim": 0.99,
+          "delta_e": 0.3,
+          "vlm_findings": [],
+          "passed": true,
+          "thresholds": {
+            "ssim_min": 0.95,
+            "delta_e_max": 3.0
+          }
+        },
+        "depends_on_facts": [
+          "fact-17",
+          "fact-18",
+          "fact-19"
+        ],
+        "status": "candidate"
+      }
+    ]
+  },
+  "latest_jobs": [
+    {
+      "job_id": "job-9",
+      "kind": "content",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "targets": [
+        {
+          "platform": "amazon",
+          "market": "US"
+        },
+        {
+          "platform": "amazon",
+          "market": "JP"
+        }
+      ],
+      "status": "needs_review",
+      "nodes": [
+        {
+          "name": "build_brief",
+          "target": "amazon/US",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "generate_content",
+          "target": "amazon/US",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "hard_check",
+          "target": "amazon/US",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "semantic_review",
+          "target": "amazon/US",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "build_brief",
+          "target": "amazon/JP",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "generate_content",
+          "target": "amazon/JP",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "hard_check",
+          "target": "amazon/JP",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "semantic_review",
+          "target": "amazon/JP",
+          "status": "running",
+          "attempts": 1,
+          "error": null
+        }
+      ],
+      "idempotency_key": "sku-demo-01:v1:content:amazon-US,amazon-JP",
+      "created_at": "2026-12-02T10:00:00",
+      "heartbeat_at": "2026-12-02T10:00:00"
+    },
+    {
+      "job_id": "job-11",
+      "kind": "image",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "targets": [
+        {
+          "platform": "amazon",
+          "market": "US"
+        },
+        {
+          "platform": "amazon",
+          "market": "JP"
+        }
+      ],
+      "status": "running",
+      "nodes": [
+        {
+          "name": "remove_bg",
+          "target": "photo-01",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "make_white_main",
+          "target": "amazon/US",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "generate_scene",
+          "target": "amazon/US/provider_a",
+          "status": "done",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "generate_scene",
+          "target": "amazon/JP/provider_a",
+          "status": "running",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "name": "check_fidelity",
+          "target": "amazon/JP/provider_b",
+          "status": "failed",
+          "attempts": 2,
+          "error": "FIDELITY_BLOCKED"
+        }
+      ],
+      "idempotency_key": "sku-demo-01:v1:image:white_main,scene:US,JP",
+      "created_at": "2026-12-02T10:00:00",
+      "heartbeat_at": "2026-12-02T10:00:00"
+    }
+  ]
+}

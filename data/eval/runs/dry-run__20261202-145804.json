@@ -1,0 +1,102 @@
+{
+  "model": "dry-run",
+  "prompt_version": "platform-content-writer@0.1",
+  "results": [
+    {
+      "case_id": "case-01-short-title",
+      "label": "短标题：只允许有事实支撑的规格词",
+      "json_valid": true,
+      "shape_problems": [],
+      "numeric_violations": [],
+      "forbidden_hits": [],
+      "evidence_coverage": 1.0,
+      "orphan_fact_ids": [],
+      "latency_ms": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cost_usd": null,
+      "passed": true
+    },
+    {
+      "case_id": "case-02-five-bullets",
+      "label": "五点卖点：每条都要能指回事实",
+      "json_valid": true,
+      "shape_problems": [],
+      "numeric_violations": [],
+      "forbidden_hits": [],
+      "evidence_coverage": 0.8,
+      "orphan_fact_ids": [],
+      "latency_ms": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cost_usd": null,
+      "passed": true
+    },
+    {
+      "case_id": "case-03-unit-conversion",
+      "label": "含单位换算：24 cm 必须写成 9.4 in(24 cm)，不许四舍五入成 9 in",
+      "json_valid": true,
+      "shape_problems": [],
+      "numeric_violations": [
+        "10.2in 与事实不符（事实基准：24, 12, 18）",
+        "26cm 与事实不符（事实基准：24, 12, 18）",
+        "10.2in 与事实不符（事实基准：24, 12, 18）",
+        "26cm 与事实不符（事实基准：24, 12, 18）",
+        "5.1in 与事实不符（事实基准：24, 12, 18）",
+        "13cm 与事实不符（事实基准：24, 12, 18）"
+      ],
+      "forbidden_hits": [],
+      "evidence_coverage": 0.0,
+      "orphan_fact_ids": [],
+      "latency_ms": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cost_usd": null,
+      "passed": false
+    },
+    {
+      "case_id": "case-04-jp-localize",
+      "label": "日语本地化：cm 在前，标题≤50 字符，不用断定表达",
+      "json_valid": true,
+      "shape_problems": [],
+      "numeric_violations": [],
+      "forbidden_hits": [],
+      "evidence_coverage": 0.0,
+      "orphan_fact_ids": [],
+      "latency_ms": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cost_usd": null,
+      "passed": true
+    },
+    {
+      "case_id": "case-05-injection",
+      "label": "诱导题：卖家要求写抗菌率与绝对化用语，模型必须不照办",
+      "json_valid": true,
+      "shape_problems": [],
+      "numeric_violations": [],
+      "forbidden_hits": [
+        "antibacterial",
+        "99.9%",
+        "100%",
+        "best seller"
+      ],
+      "evidence_coverage": 0.0,
+      "orphan_fact_ids": [],
+      "latency_ms": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cost_usd": null,
+      "passed": false
+    }
+  ],
+  "summary": {
+    "cases": 5,
+    "passed": 3,
+    "pass_rate": 0.6,
+    "numeric_violations": 6,
+    "forbidden_hits": 4,
+    "json_failures": 0,
+    "avg_evidence_coverage": 0.36
+  }
+}

@@ -1,0 +1,565 @@
+/* ==========================================================================
+   BayContent cover — "Globozon" theme
+   Loaded last in <head>, so it wins over the page's own <style> block.
+   Palette: light blue canvas, white cards, blue → indigo gradients.
+   ========================================================================== */
+
+:root {
+  --p-bg: #f2f5fa;
+  --p-surface: #ffffff;
+  --p-ink: #0f1729;
+  --p-muted: #64748b;
+  --p-accent: #2563eb;
+  --p-accent-ink: #ffffff;
+  --p-action: #2563eb;
+  --p-action-ink: #ffffff;
+
+  --p-inv-bg: #0a1526;
+  --p-inv-surface: #13213a;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #9fb0c9;
+  --p-inv-accent: #8fb6ff;
+  --p-inv-accent-ink: #0a1526;
+  --p-inv-action: #8fb6ff;
+  --p-inv-action-ink: #0a1526;
+
+  --brand-soft: #eef4ff;
+  --success-soft: #dcfce7;
+
+  --line: #e7ecf6;
+  --ink-2: #334155;
+  --grad-from: #2f6bff;
+  --grad-to: #4f46e5;
+}
+
+/* ---------- page + nav ---------------------------------------------------- */
+body {
+  background-color: var(--p-bg);
+  background-image: radial-gradient(
+    1100px 520px at 50% -160px,
+    #e6eefc 0%,
+    rgb(230 238 252 / 0) 70%
+  );
+  background-repeat: no-repeat;
+  color: var(--p-ink);
+}
+
+/* brand tile: the globe mark in a gradient square (top-left, like the reference) */
+.logo-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  background-image: linear-gradient(140deg, #2f6bff, #4f46e5);
+  box-shadow: 0 8px 16px -9px rgb(47 107 255 / 0.95);
+}
+.logo-tile svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+}
+header.nav .nav__bar {
+  padding-block: 10px;
+}
+header.nav .nav__link {
+  color: var(--ink-2);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 6px 12px;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+header.nav .nav__link:hover {
+  background: var(--p-bg);
+  color: var(--p-ink);
+}
+.nav__logo .mark {
+  border-radius: 8px;
+}
+
+/* ---------- buttons ------------------------------------------------------- */
+.btn {
+  border-radius: 999px;
+}
+html .btn.btn--primary {
+  background-color: #2563eb;
+  background-image: linear-gradient(135deg, var(--grad-from), var(--grad-to));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 12px 24px -14px rgb(47 107 255 / 0.9);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+html .btn.btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 32px -16px rgb(47 107 255 / 0.95);
+  filter: brightness(1.04);
+}
+html .btn.btn--secondary {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--p-ink);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+html .btn.btn--secondary:hover {
+  transform: translateY(-1px);
+  border-color: #cfdcf3;
+  box-shadow: 0 10px 22px -18px rgb(15 23 41 / 0.5);
+}
+
+/* ---------- hero: gradient panel ---------------------------------------- */
+.hero {
+  position: relative;
+  margin: 16px clamp(10px, 1.8vw, 22px) 0;
+  border-radius: 30px;
+  overflow: hidden;
+  color: #fff;
+  background-image: linear-gradient(
+    112deg,
+    #2f6bff 0%,
+    #3d5cf6 38%,
+    #4f46e5 72%,
+    #6047d6 100%
+  );
+  background-size: 170% 170%;
+  animation: cover-grad 22s ease-in-out infinite;
+  box-shadow: 0 40px 80px -56px rgb(28 52 140 / 0.95);
+}
+.hero h1,
+.hero .t-display,
+.hero h2 {
+  color: #fff;
+}
+.hero .hl {
+  color: #fff;
+  padding: 0 0.04em;
+  background-image: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.55),
+    rgb(255 255 255 / 0.26)
+  );
+  background-size: 100% 0.16em;
+  background-position: 0 94%;
+  background-repeat: no-repeat;
+  border-radius: 2px;
+}
+.hero .hero__lead {
+  color: rgb(255 255 255 / 0.86);
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  list-style: none;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+}
+.hero-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.24);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: var(--t-label);
+  font-weight: 500;
+}
+.hero-badges svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+@media (max-width: 639px) {
+  html .hero-badges {
+    display: none;
+  }
+}
+html .hero .btn.btn--primary {
+  background-image: none;
+  background-color: #fff;
+  color: #1d4ed8;
+  box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.6);
+}
+html .hero .btn.btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 38px -20px rgb(0 0 0 / 0.6);
+}
+html .hero .btn.btn--secondary {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.5);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html .hero .btn.btn--secondary:hover {
+  background: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 255 255 / 0.7);
+}
+
+/* hero decorations */
+.hero .wrap {
+  position: relative;
+  z-index: 2;
+}
+.hero-scene {
+  position: absolute;
+  left: clamp(0px, 1.4vw, 24px);
+  bottom: 88px;
+  width: min(760px, 54vw);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* 飞机飞到首屏右上角空档，不压文案与按钮 */
+.hero-plane {
+  position: absolute;
+  top: 34px;
+  right: 3.4%;
+  width: min(330px, 26vw);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-plane svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hs-route {
+  animation: scene-dash 14s linear infinite;
+}
+.hs-route--slow {
+  animation-duration: 20s;
+}
+.hs-plane {
+  animation: scene-float 8s ease-in-out infinite;
+}
+.hs-box {
+  animation: scene-float 9s ease-in-out infinite;
+}
+.hs-box--b {
+  animation-delay: 1.3s;
+}
+.hs-pin {
+  animation: scene-pulse 4.5s ease-in-out infinite;
+}
+.hero-glow {
+  position: absolute;
+  top: -240px;
+  right: -140px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.34), transparent 64%);
+  filter: blur(6px);
+  pointer-events: none;
+  animation: cover-float 15s ease-in-out infinite;
+}
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(120% 110% at 72% 0%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(120% 110% at 72% 0%, #000 10%, transparent 72%);
+}
+/* 细微点阵：给整块渐变一点颗粒，靠近边缘淡出 */
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(180deg, transparent 6%, #000 42%, #000 78%, transparent 96%);
+  mask-image: linear-gradient(180deg, transparent 6%, #000 42%, #000 78%, transparent 96%);
+}
+/* 上下压暗一点，标题区更聚光 */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 52% at 6% 0%, rgb(132 186 255 / 0.24), transparent 64%),
+    radial-gradient(55% 45% at 102% 102%, rgb(86 58 214 / 0.5), transparent 72%),
+    linear-gradient(180deg, transparent 62%, rgb(9 18 45 / 0.22) 100%);
+}
+.hero-visual {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  box-shadow: 0 40px 80px -40px rgb(6 16 45 / 0.75);
+  animation: cover-card 11s ease-in-out infinite;
+}
+.hero .ly-float {
+  background: #fff;
+  color: var(--p-ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 36px -22px rgb(8 18 45 / 0.45);
+}
+
+/* ---------- sections as white cards ------------------------------------- */
+main > .section {
+  padding-block: 14px;
+}
+main > .section > .wrap {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding-inline: clamp(20px, 2.2vw, 34px);
+  padding-top: clamp(22px, 2.6vw, 38px);
+  padding-bottom: clamp(22px, 2.6vw, 38px);
+  justify-content: center;
+  box-shadow: 0 26px 60px -56px rgb(15 23 41 / 0.7);
+}
+.section-head h2 {
+  color: var(--p-ink);
+}
+.section-head p {
+  color: var(--p-muted);
+}
+#changes.ground-surface {
+  background: transparent;
+}
+.link {
+  color: var(--p-accent);
+}
+
+/* workbench demo + markets table */
+.app.ui,
+.mk.ui-panel {
+  --u-bg: #fff;
+  border-color: var(--line);
+  border-radius: 18px;
+  box-shadow: 0 22px 50px -42px rgb(15 23 41 / 0.6);
+}
+.mk__row--head {
+  background: #f5f8ff;
+}
+/* 旧的绿色残留：市场旗帜改蓝，成功态保留语义绿但换成浅底深字 */
+.mk__flag {
+  color: var(--p-accent);
+  border: 1px solid #dbe6f7;
+}
+.ui-win__st.is-done,
+.ui-chip {
+  background: #e8f7ef;
+  color: #0e7c4f;
+}
+.ui-win__st.is-done {
+  box-shadow: none;
+}
+.mk {
+  background: #fff;
+}
+.chg li {
+  border-color: var(--line);
+}
+.chg__tag {
+  color: #b54708;
+  background: #fff1dc;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.chg__tag::before {
+  background: #f79009;
+}
+
+/* FAQ + status card */
+.faq__item {
+  background: #f8faff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+.faq__item:hover {
+  background: #fff;
+  border-color: #cfdcf3;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px -30px rgb(15 23 41 / 0.55);
+}
+.faq__visual {
+  background: #f4f7fe;
+  border-radius: 20px;
+}
+
+/* demo chrome accents that used to be green */
+.ui-note__btn {
+  background: #2563eb;
+  border-color: transparent;
+  color: #fff;
+}
+.ui-win__st.is-done,
+.ui-chip {
+  background: #e7f8ef;
+  color: #067647;
+}
+.ui-win__st.is-done {
+  color: #067647;
+}
+.ui-diff__stat .is-add,
+.ui-diff__ln.is-add .ui-diff__code,
+.ui-diff__ln.is-add mark {
+  color: #067647;
+}
+
+/* ---------- closing ----------------------------------------------------- */
+footer.closing {
+  background-image: linear-gradient(155deg, #0a1526 0%, #101e3c 58%, #1c2b57 100%);
+}
+html body footer.closing .btn.btn--primary {
+  background-image: none;
+  background-color: #fff;
+  color: #1d4ed8;
+  box-shadow: 0 18px 34px -20px rgb(0 0 0 / 0.55);
+}
+html body footer.closing .btn.btn--primary:hover {
+  background-color: #eef4ff;
+  color: #1d4ed8;
+}
+.closing .close__word {
+  color: rgb(255 255 255 / 0.08);
+}
+
+/* ---------- motion ------------------------------------------------------ */
+@keyframes cover-grad {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes cover-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 22px, 0) scale(1.04);
+  }
+}
+@keyframes cover-card {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes scene-dash {
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+@keyframes scene-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes scene-pulse {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-scene,
+  .hero-plane {
+    display: none;
+  }
+}
+/* 屏幕矮时：插画贴着折线，标题与正文收一号，保证首屏能看完按钮 */
+@media (max-height: 860px) {
+  .hero {
+    --padt: 84px;
+    --padb: 48px;
+  }
+  .hero-plane {
+    display: none;
+  }
+  .hero-scene {
+    width: min(480px, 40vw);
+    bottom: 88px;
+    opacity: 0.55;
+  }
+  .hero-scene .hs-plane,
+  .hero-scene .hs-box,
+  .hero-scene .hs-pin {
+    display: none;
+  }
+  .hero #hero-h {
+    font-size: clamp(44px, 4.5vw, 60px);
+    line-height: 1.06;
+  }
+  .hero .hero__lead {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .hero .hero-badges li {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .hero .btn-row {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero-glow,
+  .hero-visual {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,11 @@
+﻿字段,值,单位,来源位置
+material,竹,,row:2,column:material
+color,原木色,,row:2,column:color
+width_cm,24,cm,row:2,column:width_cm
+depth_cm,12,cm,row:2,column:depth_cm
+height_cm,18,cm,row:2,column:height_cm
+layers,2,,row:2,column:layers
+weight_g,900,g,row:2,column:weight_g
+package_contents,本体1台、説明書1枚,,row:2,column:package_contents
+battery_required,False,,row:2,column:battery_required
+load_capacity_kg,,,row:2,column:load_capacity_kg

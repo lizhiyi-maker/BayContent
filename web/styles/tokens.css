@@ -1,0 +1,52 @@
+/*
+ * 品牌 token —— 视觉参照：Globozon 式跨境电商控制台
+ *（浅灰蓝画布 + 白色卡片 + 蓝色渐变主视觉 + 蓝色描边图标）。
+ * 封面页 public/cover/index.html 另有一套 :root，本次未跟随应用改动。
+ * 应用里不要直接用 --p-*，用 globals.css 映射后的语义变量。
+ */
+:root {
+  /* 画布与容器 */
+  --p-bg: #f2f5fa; /* 页面底色：浅灰蓝 */
+  --p-card: #ffffff; /* 卡片底色 */
+  --p-surface: #f6f8fd; /* 卡片内的浅色分区（表头、页签轨道、输入底） */
+  --p-ink: #0f1729; /* 主文字 */
+  --p-muted: #64748b; /* 次要文字，对白底 4.7:1 */
+  --p-line: #e7ecf6; /* 卡片描边与分隔细线 */
+  --p-control: #8b9ab1; /* 输入框与勾选框描边，对白底 3.0:1（WCAG 1.4.11） */
+
+  /* 强调色：#2563EB 白字 5.1:1，可直接用于实心按钮与链接 */
+  --p-accent: #2563eb;
+  --p-accent-ink: #ffffff;
+  --p-accent-deep: #1d4ed8; /* hover / 当前态 */
+  --p-action: #2563eb;
+  --p-action-ink: #ffffff;
+  --brand-soft: #eef4ff; /* 浅蓝分区、当前导航项背景 */
+  --brand-soft-2: #dbe8ff;
+  --success-soft: #e7f8ef;
+
+  /* 渐变：侧栏激活项、品牌块、页面主视觉（蓝 → 靛，白字全程 ≥4.5:1） */
+  --p-grad-from: #2f6bff;
+  --p-grad-to: #4f46e5;
+  --p-grad-nav-from: #2563eb;
+  --p-grad-nav-to: #1d4ed8;
+
+  /* 数据小卡（KPI）的四组柔和配色 */
+  --tile-blue-bg: #eef4ff;
+  --tile-blue-ink: #2563eb;
+  --tile-green-bg: #eafaf2;
+  --tile-green-ink: #0f9d6b;
+  --tile-amber-bg: #fff5e9;
+  --tile-amber-ink: #c2680a;
+  --tile-violet-bg: #f2efff;
+  --tile-violet-ink: #6d5bd0;
+
+  --shadow-card: 0 1px 2px rgb(16 32 64 / 0.03), 0 8px 24px -20px rgb(16 32 64 / 0.35);
+
+  /* 深色区（封面页使用，应用暂不用） */
+  --p-inv-bg: #14231d;
+  --p-inv-surface: #1d332a;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #a9c2b6;
+  --p-inv-accent: #6ee7b7;
+  --p-inv-accent-ink: #14231d;
+}

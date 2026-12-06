@@ -1,0 +1,108 @@
+{
+  "artifact_id": "art-102",
+  "product_id": "sku-demo-01",
+  "product_version": 1,
+  "brief_id": "brief-002",
+  "platform": "amazon",
+  "market": "JP",
+  "locale": "ja-JP",
+  "version": 1,
+  "fields": {
+    "title": "卓上収納ラック 2段 竹製 幅24cm 省スペース デスク整理",
+    "bullets": [
+      "2段の棚で、ペンや付箋、小物を手の届く場所にまとめられます。",
+      "幅24cm・奥行12cm・高さ18cm。狭いデスクでも置き場所を取らず、縦の空間を使えます。",
+      "竹製のナチュラルカラー。乾いた布でさっと拭ける仕上げです。",
+      "セット内容は本体1台と説明書1枚。電池は使用しません。",
+      "モニター下のすき間にも収まり、画面を遮らない高さです。"
+    ],
+    "description": "幅24cm・奥行12cm・高さ18cmの2段ラックです。文房具やケーブル、小型機器を2段に分けて収納でき、デスクの平面を広く使えます。セット内容は本体1台と説明書1枚です。",
+    "keywords": [
+      "卓上収納",
+      "デスク収納ラック",
+      "竹製 ラック",
+      "2段 収納",
+      "モニター下 収納"
+    ],
+    "script": null
+  },
+  "claim_evidence": [
+    {
+      "field": "title",
+      "span": "幅24cm",
+      "fact_ids": [
+        "fact-17"
+      ],
+      "derivation": "direct"
+    },
+    {
+      "field": "title",
+      "span": "竹製",
+      "fact_ids": [
+        "fact-05"
+      ],
+      "derivation": "direct"
+    },
+    {
+      "field": "title",
+      "span": "2段",
+      "fact_ids": [
+        "fact-20"
+      ],
+      "derivation": "direct"
+    },
+    {
+      "field": "bullets[1]",
+      "span": "奥行12cm",
+      "fact_ids": [
+        "fact-18"
+      ],
+      "derivation": "direct"
+    },
+    {
+      "field": "bullets[1]",
+      "span": "高さ18cm",
+      "fact_ids": [
+        "fact-19"
+      ],
+      "derivation": "direct"
+    },
+    {
+      "field": "bullets[3]",
+      "span": "本体1台と説明書1枚",
+      "fact_ids": [
+        "fact-23"
+      ],
+      "derivation": "direct"
+    },
+    {
+      "field": "bullets[3]",
+      "span": "電池は使用しません",
+      "fact_ids": [
+        "fact-24"
+      ],
+      "derivation": "direct"
+    }
+  ],
+  "strategy_notes": [
+    {
+      "field": "title",
+      "note": "大詞＋規格＋シーンで区切り、日本站の表記に寄せる",
+      "basis": "market_convention",
+      "ref": null
+    },
+    {
+      "field": "title",
+      "note": "省スペース 来自知乎洞察卡 #3，日本站尚未验证",
+      "basis": "insight",
+      "ref": "ins-03"
+    }
+  ],
+  "warnings": [
+    "「省スペース」は知乎の洞察に基づく仮説で、日本站の評論による裏付けは未取得",
+    "キーワードは実検索量データ未使用のため「提案」扱い"
+  ],
+  "status": "needs_review",
+  "prompt_version": "platform-content-writer@0.3",
+  "model": "llm-demo"
+}

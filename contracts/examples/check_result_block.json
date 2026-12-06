@@ -1,0 +1,13 @@
+{
+  "check_id": "chk-555",
+  "target_type": "artifact",
+  "target_id": "art-101-checkcase",
+  "layer": "hard",
+  "rule_id": "amz-us-claim-003",
+  "severity": "block",
+  "field": "bullets[2]",
+  "quote": "Antibacterial rate 99.9%",
+  "problem": "这是功效声明，但资料中没有检测报告",
+  "missing_evidence": "抗菌检测报告（需对应具体型号与批次）",
+  "suggestion": "删除该句；或改为 Easy to wipe clean（前提是 fact 中有“表面可擦拭”一项）"
+}

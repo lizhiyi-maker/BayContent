@@ -1,0 +1,13 @@
+{
+  "check_id": "chk-557",
+  "target_type": "artifact",
+  "target_id": "art-101",
+  "layer": "hard",
+  "rule_id": "amz-us-title-len",
+  "severity": "pass",
+  "field": "title",
+  "quote": "Bamboo Desk Organizer, 2-Tier, 9.4 in (24 cm) Wide, Compact Shelf for Small Desks",
+  "problem": "长度 88 字符，未超过 200",
+  "missing_evidence": null,
+  "suggestion": null
+}

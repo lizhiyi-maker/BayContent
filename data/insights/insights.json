@@ -1,0 +1,128 @@
+[
+  {
+    "insight_id": "ins-01",
+    "topic": "小空间桌面的竖向收纳",
+    "summary": "桌面面积受限时，编辑类内容普遍建议往竖向要空间（层架、壁挂），而不是换更大的桌子",
+    "excerpts": [
+      {
+        "text": "One of the easiest ways to do this is to add vertical storage.",
+        "url": "https://thegreenmadhouse.com/interiors/style-my-small-home-office-nook",
+        "author": "The Green Mad House（家居编辑稿，非用户评论）"
+      }
+    ],
+    "retrieved_at": "2026-12-02",
+    "region_applicability": {
+      "CN": "hypothesis",
+      "JP": "hypothesis",
+      "US": "direct"
+    },
+    "confidence": "low",
+    "validated_by": [],
+    "data_label": "real"
+  },
+  {
+    "insight_id": "ins-02",
+    "topic": "显示器下方那块空地",
+    "summary": "把显示器抬起来后，下面会空出一条可收纳的窄带，键盘、本子都能塞进去",
+    "excerpts": [
+      {
+        "text": "it makes a shelf of dead space under the monitor",
+        "url": "https://www.wfhkit.co.uk/best-monitor-risers-with-storage-uk/",
+        "author": "WFH Kit（选购编辑稿，非用户评论）"
+      }
+    ],
+    "retrieved_at": "2026-12-02",
+    "region_applicability": {
+      "CN": "hypothesis",
+      "JP": "hypothesis",
+      "US": "direct"
+    },
+    "confidence": "low",
+    "validated_by": [],
+    "data_label": "real"
+  },
+  {
+    "insight_id": "ins-03",
+    "topic": "日本站商品名的字数预算",
+    "summary": "日本站商品名硬上限 75 字符（含空格），关键词必须压缩，不能像美国站那样堆长尾",
+    "excerpts": [
+      {
+        "text": "商品名は、スペースを含めて75文字を超えてはなりません。",
+        "url": "https://sellercentral-japan.amazon.com/help/hub/reference/external/GYTR6SYGFA5E3EQC?mons_sel_locale=ja_JP",
+        "author": "Amazon Seller Central Japan（平台规则原文）"
+      }
+    ],
+    "retrieved_at": "2026-12-02",
+    "region_applicability": {
+      "CN": "not_applicable",
+      "JP": "direct",
+      "US": "not_applicable"
+    },
+    "confidence": "medium",
+    "validated_by": [],
+    "data_label": "real"
+  },
+  {
+    "insight_id": "ins-04",
+    "topic": "组装难度（模拟样本）",
+    "summary": "演示用模拟：买家可能抱怨「说明书画得不清楚、孔位对不齐」；未由任何真实评论验证",
+    "excerpts": [
+      {
+        "text": "【模拟样本，非真实评论】孔位对不上，装了二十分钟才勉强立住。",
+        "url": "https://example.local/ins-04",
+        "author": "模拟样本（非真实评论）"
+      }
+    ],
+    "retrieved_at": "2026-12-02",
+    "region_applicability": {
+      "CN": "hypothesis",
+      "JP": "hypothesis",
+      "US": "hypothesis"
+    },
+    "confidence": "low",
+    "validated_by": [],
+    "data_label": "simulated"
+  },
+  {
+    "insight_id": "ins-05",
+    "topic": "竹材气味与做工（模拟样本）",
+    "summary": "演示用模拟：新拆封有淡淡竹味、边角可能有一点毛刺；未由任何真实评论验证",
+    "excerpts": [
+      {
+        "text": "【模拟样本，非真实评论】刚拆封有点竹子的味道，放两天就散了。",
+        "url": "https://example.local/ins-05",
+        "author": "模拟样本（非真实评论）"
+      }
+    ],
+    "retrieved_at": "2026-12-02",
+    "region_applicability": {
+      "CN": "hypothesis",
+      "JP": "hypothesis",
+      "US": "hypothesis"
+    },
+    "confidence": "low",
+    "validated_by": [],
+    "data_label": "simulated"
+  },
+  {
+    "insight_id": "ins-06",
+    "topic": "承重预期（模拟样本）",
+    "summary": "演示用模拟：买家不敢往上层放显示器或整箱书，怕层板变形；未由任何真实评论验证",
+    "excerpts": [
+      {
+        "text": "【模拟样本，非真实评论】只敢放本子和笔，显示器放上去总怕压弯。",
+        "url": "https://example.local/ins-06",
+        "author": "模拟样本（非真实评论）"
+      }
+    ],
+    "retrieved_at": "2026-12-02",
+    "region_applicability": {
+      "CN": "hypothesis",
+      "JP": "hypothesis",
+      "US": "hypothesis"
+    },
+    "confidence": "low",
+    "validated_by": [],
+    "data_label": "simulated"
+  }
+]

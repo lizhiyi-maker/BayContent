@@ -1,0 +1,606 @@
+{
+  "$defs": {
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_location": {
+          "title": "Source Location",
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "extracted",
+            "seller_confirmed",
+            "conflict",
+            "missing"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "product_version": {
+          "minimum": 1,
+          "title": "Product Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fact_id",
+        "product_id",
+        "field",
+        "source_id",
+        "source_location",
+        "verification",
+        "product_version"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "FidelityResult": {
+      "additionalProperties": false,
+      "properties": {
+        "ssim": {
+          "title": "Ssim",
+          "type": "number"
+        },
+        "delta_e": {
+          "title": "Delta E",
+          "type": "number"
+        },
+        "vlm_findings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vlm Findings",
+          "type": "array"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/FidelityThresholds"
+        }
+      },
+      "required": [
+        "ssim",
+        "delta_e",
+        "passed"
+      ],
+      "title": "FidelityResult",
+      "type": "object"
+    },
+    "FidelityThresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "ssim_min": {
+          "default": 0.95,
+          "title": "Ssim Min",
+          "type": "number"
+        },
+        "delta_e_max": {
+          "default": 3.0,
+          "title": "Delta E Max",
+          "type": "number"
+        }
+      },
+      "title": "FidelityThresholds",
+      "type": "object"
+    },
+    "ImageCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_version": {
+          "minimum": 1,
+          "title": "Product Version",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "white_main",
+            "scene",
+            "infographic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "platform": {
+          "enum": [
+            "amazon",
+            "tiktok_shop"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
+        "market": {
+          "enum": [
+            "US",
+            "JP"
+          ],
+          "title": "Market",
+          "type": "string"
+        },
+        "source_image_id": {
+          "title": "Source Image Id",
+          "type": "string"
+        },
+        "mask_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mask Id"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "model_version": {
+          "title": "Model Version",
+          "type": "string"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "negative_prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Negative Prompt"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "cost_usd": {
+          "minimum": 0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "latency_ms": {
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "storage_path": {
+          "title": "Storage Path",
+          "type": "string"
+        },
+        "fidelity": {
+          "$ref": "#/$defs/FidelityResult"
+        },
+        "depends_on_facts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On Facts",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "selected",
+            "approved",
+            "stale",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_id",
+        "product_id",
+        "product_version",
+        "kind",
+        "platform",
+        "market",
+        "source_image_id",
+        "provider",
+        "model_version",
+        "prompt",
+        "cost_usd",
+        "latency_ms",
+        "storage_path",
+        "fidelity",
+        "status"
+      ],
+      "title": "ImageCandidate",
+      "type": "object"
+    },
+    "Job": {
+      "additionalProperties": false,
+      "properties": {
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "content",
+            "image"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_version": {
+          "minimum": 1,
+          "title": "Product Version",
+          "type": "integer"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "needs_input",
+            "needs_review",
+            "approved",
+            "exported",
+            "failed",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/JobNode"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "heartbeat_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heartbeat At"
+        }
+      },
+      "required": [
+        "job_id",
+        "kind",
+        "product_id",
+        "product_version",
+        "targets",
+        "status",
+        "idempotency_key",
+        "created_at"
+      ],
+      "title": "Job",
+      "type": "object"
+    },
+    "JobNode": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "done",
+            "failed",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "attempts": {
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "name",
+        "target",
+        "status",
+        "attempts"
+      ],
+      "title": "JobNode",
+      "type": "object"
+    },
+    "Product": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "product_version": {
+          "minimum": 1,
+          "title": "Product Version",
+          "type": "integer"
+        },
+        "unknown_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown Fields",
+          "type": "array"
+        },
+        "prohibited_claims": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prohibited Claims",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "name",
+        "category",
+        "product_version",
+        "created_at"
+      ],
+      "title": "Product",
+      "type": "object"
+    },
+    "ProductImage": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "product_reference",
+            "mask"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "storage_path": {
+          "title": "Storage Path",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        }
+      },
+      "required": [
+        "image_id",
+        "role",
+        "storage_path"
+      ],
+      "title": "ProductImage",
+      "type": "object"
+    },
+    "ProductImages": {
+      "additionalProperties": false,
+      "properties": {
+        "originals": {
+          "items": {
+            "$ref": "#/$defs/ProductImage"
+          },
+          "title": "Originals",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/ImageCandidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "title": "ProductImages",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "enum": [
+            "amazon",
+            "tiktok_shop"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
+        "market": {
+          "enum": [
+            "US",
+            "JP"
+          ],
+          "title": "Market",
+          "type": "string"
+        }
+      },
+      "required": [
+        "platform",
+        "market"
+      ],
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "product": {
+      "$ref": "#/$defs/Product"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "images": {
+      "$ref": "#/$defs/ProductImages"
+    },
+    "latest_jobs": {
+      "items": {
+        "$ref": "#/$defs/Job"
+      },
+      "title": "Latest Jobs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "product",
+    "facts",
+    "images"
+  ],
+  "title": "ProductGetResponse",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "fact_id": {
+      "title": "Fact Id",
+      "type": "string"
+    },
+    "product_id": {
+      "title": "Product Id",
+      "type": "string"
+    },
+    "field": {
+      "title": "Field",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_location": {
+      "title": "Source Location",
+      "type": "string"
+    },
+    "verification": {
+      "enum": [
+        "extracted",
+        "seller_confirmed",
+        "conflict",
+        "missing"
+      ],
+      "title": "Verification",
+      "type": "string"
+    },
+    "product_version": {
+      "minimum": 1,
+      "title": "Product Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "fact_id",
+    "product_id",
+    "field",
+    "source_id",
+    "source_location",
+    "verification",
+    "product_version"
+  ],
+  "title": "Fact",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

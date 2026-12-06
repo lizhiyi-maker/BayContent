@@ -1,0 +1,30 @@
+{
+  "image_id": "img-301",
+  "product_id": "sku-demo-01",
+  "product_version": 1,
+  "kind": "white_main",
+  "platform": "amazon",
+  "market": "US",
+  "source_image_id": "photo-01",
+  "mask_id": "mask-01",
+  "provider": "rembg",
+  "model_version": "u2net",
+  "prompt": "white background only",
+  "negative_prompt": null,
+  "seed": null,
+  "cost_usd": 0.0,
+  "latency_ms": 1200,
+  "storage_path": "images/sku-demo-01/img-301.png",
+  "fidelity": {
+    "ssim": 0.995,
+    "delta_e": 0.4,
+    "vlm_findings": [],
+    "passed": true,
+    "thresholds": {
+      "ssim_min": 0.95,
+      "delta_e_max": 3.0
+    }
+  },
+  "depends_on_facts": [],
+  "status": "candidate"
+}

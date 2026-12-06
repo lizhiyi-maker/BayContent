@@ -1,0 +1,666 @@
+{
+  "$defs": {
+    "Brief": {
+      "additionalProperties": false,
+      "properties": {
+        "brief_id": {
+          "title": "Brief Id",
+          "type": "string"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_version": {
+          "minimum": 1,
+          "title": "Product Version",
+          "type": "integer"
+        },
+        "platform": {
+          "enum": [
+            "amazon",
+            "tiktok_shop"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
+        "market": {
+          "enum": [
+            "US",
+            "JP"
+          ],
+          "title": "Market",
+          "type": "string"
+        },
+        "locale": {
+          "enum": [
+            "en-US",
+            "ja-JP"
+          ],
+          "title": "Locale",
+          "type": "string"
+        },
+        "audience_hypothesis": {
+          "title": "Audience Hypothesis",
+          "type": "string"
+        },
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/Scenario"
+          },
+          "title": "Scenarios",
+          "type": "array"
+        },
+        "terminology": {
+          "items": {
+            "$ref": "#/$defs/Term"
+          },
+          "title": "Terminology",
+          "type": "array"
+        },
+        "units": {
+          "enum": [
+            "metric",
+            "imperial",
+            "metric_with_imperial"
+          ],
+          "title": "Units",
+          "type": "string"
+        },
+        "tone": {
+          "title": "Tone",
+          "type": "string"
+        },
+        "forbidden_claims": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Claims",
+          "type": "array"
+        },
+        "uncertainties": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainties",
+          "type": "array"
+        },
+        "image_scene_prompt": {
+          "title": "Image Scene Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "brief_id",
+        "product_id",
+        "product_version",
+        "platform",
+        "market",
+        "locale",
+        "audience_hypothesis",
+        "scenarios",
+        "terminology",
+        "units",
+        "tone",
+        "forbidden_claims",
+        "uncertainties",
+        "image_scene_prompt"
+      ],
+      "title": "Brief",
+      "type": "object"
+    },
+    "CheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "target_type": {
+          "enum": [
+            "artifact",
+            "image",
+            "brief"
+          ],
+          "title": "Target Type",
+          "type": "string"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            "hard",
+            "semantic",
+            "fidelity"
+          ],
+          "title": "Layer",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "block",
+            "warn",
+            "info_missing",
+            "pass"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "problem": {
+          "title": "Problem",
+          "type": "string"
+        },
+        "missing_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Missing Evidence"
+        },
+        "suggestion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggestion"
+        }
+      },
+      "required": [
+        "check_id",
+        "target_type",
+        "target_id",
+        "layer",
+        "rule_id",
+        "severity",
+        "problem"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    },
+    "ClaimEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "span": {
+          "title": "Span",
+          "type": "string"
+        },
+        "fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fact Ids",
+          "type": "array"
+        },
+        "derivation": {
+          "enum": [
+            "direct",
+            "unit_convert",
+            "translate",
+            "summarize"
+          ],
+          "title": "Derivation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "span",
+        "fact_ids",
+        "derivation"
+      ],
+      "title": "ClaimEvidence",
+      "type": "object"
+    },
+    "ContentDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_version": {
+          "minimum": 1,
+          "title": "Product Version",
+          "type": "integer"
+        },
+        "brief_id": {
+          "title": "Brief Id",
+          "type": "string"
+        },
+        "platform": {
+          "enum": [
+            "amazon",
+            "tiktok_shop"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
+        "market": {
+          "enum": [
+            "US",
+            "JP"
+          ],
+          "title": "Market",
+          "type": "string"
+        },
+        "locale": {
+          "enum": [
+            "en-US",
+            "ja-JP"
+          ],
+          "title": "Locale",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "fields": {
+          "$ref": "#/$defs/ContentFields"
+        },
+        "claim_evidence": {
+          "items": {
+            "$ref": "#/$defs/ClaimEvidence"
+          },
+          "title": "Claim Evidence",
+          "type": "array"
+        },
+        "strategy_notes": {
+          "items": {
+            "$ref": "#/$defs/StrategyNote"
+          },
+          "title": "Strategy Notes",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "needs_review",
+            "approved",
+            "stale",
+            "exported"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "product_id",
+        "product_version",
+        "brief_id",
+        "platform",
+        "market",
+        "locale",
+        "version",
+        "fields",
+        "claim_evidence",
+        "status",
+        "prompt_version",
+        "model"
+      ],
+      "title": "ContentDraft",
+      "type": "object"
+    },
+    "ContentFields": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "script": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Script"
+        }
+      },
+      "required": [
+        "title",
+        "bullets",
+        "description",
+        "keywords"
+      ],
+      "title": "ContentFields",
+      "type": "object"
+    },
+    "Insight": {
+      "additionalProperties": false,
+      "properties": {
+        "insight_id": {
+          "title": "Insight Id",
+          "type": "string"
+        },
+        "topic": {
+          "title": "Topic",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "excerpts": {
+          "items": {
+            "$ref": "#/$defs/InsightExcerpt"
+          },
+          "title": "Excerpts",
+          "type": "array"
+        },
+        "retrieved_at": {
+          "format": "date",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "region_applicability": {
+          "additionalProperties": {
+            "enum": [
+              "direct",
+              "hypothesis",
+              "not_applicable"
+            ],
+            "type": "string"
+          },
+          "title": "Region Applicability",
+          "type": "object"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "validated_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validated By",
+          "type": "array"
+        },
+        "data_label": {
+          "enum": [
+            "real",
+            "anonymized",
+            "simulated"
+          ],
+          "title": "Data Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "insight_id",
+        "topic",
+        "summary",
+        "excerpts",
+        "retrieved_at",
+        "region_applicability",
+        "confidence",
+        "data_label"
+      ],
+      "title": "Insight",
+      "type": "object"
+    },
+    "InsightExcerpt": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 100,
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "author": {
+          "title": "Author",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "url",
+        "author"
+      ],
+      "title": "InsightExcerpt",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "insight",
+            "rule",
+            "market_convention",
+            "hypothesis"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        },
+        "status": {
+          "enum": [
+            "validated",
+            "hypothesis"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "basis",
+        "status"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "StrategyNote": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "insight",
+            "rule",
+            "market_convention",
+            "hypothesis"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        }
+      },
+      "required": [
+        "field",
+        "note",
+        "basis"
+      ],
+      "title": "StrategyNote",
+      "type": "object"
+    },
+    "Term": {
+      "additionalProperties": false,
+      "properties": {
+        "zh": {
+          "title": "Zh",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "zh",
+        "target",
+        "source"
+      ],
+      "title": "Term",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ContentDraft"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/CheckResult"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "briefs": {
+      "items": {
+        "$ref": "#/$defs/Brief"
+      },
+      "title": "Briefs",
+      "type": "array"
+    },
+    "insights": {
+      "items": {
+        "$ref": "#/$defs/Insight"
+      },
+      "title": "Insights",
+      "type": "array"
+    }
+  },
+  "title": "JobArtifactsResponse",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "UNSUPPORTED_TARGET",
+    "message": "暂不支持该平台和市场的组合",
+    "action": "请选择 Amazon US、Amazon JP 或 TikTok US"
+  }
+}

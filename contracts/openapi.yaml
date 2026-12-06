@@ -1,0 +1,2080 @@
+openapi: 3.1.0
+info:
+  title: BayContent API
+  version: 0.1.0
+  description: 以编号版 01 第 3–8 节为准。补齐 A 前端使用的商品摘要与图片签名 URL。
+paths:
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
+      security: []
+  /jobs:
+    post:
+      summary: Create Job
+      operationId: create_job_jobs_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobSubmission'
+        required: true
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobAccepted'
+        '422':
+          description: 暂不支持该平台和市场的组合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNSUPPORTED_TARGET
+                  message: 暂不支持该平台和市场的组合
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+        '409':
+          description: 商品事实版本已经变更
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                staleVersion:
+                  value:
+                    error:
+                      code: STALE_VERSION
+                      message: 商品事实版本已经变更
+                      action: 请核对请求参数和当前状态
+                idempotencyConflict:
+                  value:
+                    error:
+                      code: IDEMPOTENCY_KEY_CONFLICT
+                      message: 该幂等键已用于另一份请求
+                      action: 使用新的幂等键
+  /jobs/{job_id}:
+    get:
+      summary: Get Job
+      operationId: get_job_jobs__job_id__get
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Job Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+  /products:
+    post:
+      summary: Create Product
+      operationId: create_product_products_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_create_product_products_post'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - product_id
+                - product_version
+                - facts
+                properties:
+                  product_id:
+                    type: string
+                  product_version:
+                    type: integer
+                    minimum: 1
+                  facts:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Fact'
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '413':
+          description: 请求失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /products/{product_id}:
+    get:
+      summary: Get Product
+      operationId: get_product_products__product_id__get
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Product Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - product
+                - facts
+                - images
+                - latest_jobs
+                properties:
+                  product:
+                    $ref: '#/components/schemas/Product'
+                  facts:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Fact'
+                  images:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OriginalImage'
+                  latest_jobs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Job'
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+  /products/{product_id}/facts:
+    patch:
+      summary: Patch Facts
+      operationId: patch_facts_products__product_id__facts_patch
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Product Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactChanges'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - product_version
+                - stale_artifacts
+                - stale_images
+                properties:
+                  product_version:
+                    type: integer
+                    minimum: 1
+                  stale_artifacts:
+                    type: array
+                    items:
+                      type: string
+                  stale_images:
+                    type: array
+                    items:
+                      type: string
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+  /products/{product_id}/images/jobs:
+    post:
+      summary: Create Image Job
+      operationId: create_image_job_products__product_id__images_jobs_post
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Product Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImageSubmission'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobAccepted'
+        '422':
+          description: 暂不支持该平台和市场的组合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNSUPPORTED_TARGET
+                  message: 暂不支持该平台和市场的组合
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+        '409':
+          description: 商品事实版本已经变更
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                staleVersion:
+                  value:
+                    error:
+                      code: STALE_VERSION
+                      message: 商品事实版本已经变更
+                      action: 请核对请求参数和当前状态
+                idempotencyConflict:
+                  value:
+                    error:
+                      code: IDEMPOTENCY_KEY_CONFLICT
+                      message: 该幂等键已用于另一份请求
+                      action: 使用新的幂等键
+  /products/{product_id}/images:
+    get:
+      summary: Get Images
+      operationId: get_images_products__product_id__images_get
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Product Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - originals
+                - candidates
+                properties:
+                  originals:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OriginalImage'
+                  candidates:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ImageCandidateView'
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+  /jobs/{job_id}/artifacts:
+    get:
+      summary: Get Artifacts
+      operationId: get_artifacts_jobs__job_id__artifacts_get
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Job Id
+      - name: scope
+        in: query
+        required: false
+        description: job 返回指定任务的产物。product 返回该商品各目标市场的最新产物。
+        schema:
+          type: string
+          enum:
+          - job
+          - product
+          default: job
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - artifacts
+                - checks
+                - briefs
+                - insights
+                properties:
+                  artifacts:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ContentDraft'
+                  checks:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CheckResult'
+                  briefs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Brief'
+                  insights:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Insight'
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+  /artifacts/{artifact_id}/revisions:
+    post:
+      summary: Revise Artifact
+      operationId: revise_artifact_artifacts__artifact_id__revisions_post
+      parameters:
+      - name: artifact_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Artifact Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Revision'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentDraft'
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+        '409':
+          description: 内容版本已经变更
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: STALE_VERSION
+                  message: 内容版本已经变更
+                  action: 请核对请求参数和当前状态
+  /artifacts/{artifact_id}/approve:
+    post:
+      summary: Approve Artifact
+      operationId: approve_artifact_artifacts__artifact_id__approve_post
+      parameters:
+      - name: artifact_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Artifact Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Approval'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - approved
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+        '409':
+          description: 还有阻断问题未解决
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                blockingIssues:
+                  value:
+                    error:
+                      code: BLOCKING_ISSUES_UNRESOLVED
+                      message: 还有阻断问题未解决
+                      action: 请核对请求参数和当前状态
+                staleVersion:
+                  value:
+                    error:
+                      code: STALE_VERSION
+                      message: 内容版本已经变更
+                      action: 刷新后重新生成
+  /images/{image_id}/select:
+    post:
+      summary: Select Image
+      operationId: select_image_images__image_id__select_post
+      parameters:
+      - name: image_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Image Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - selected
+                    - approved
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+        '409':
+          description: 生成图未通过保真检查
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: FIDELITY_BLOCKED
+                  message: 生成图未通过保真检查
+                  action: 请核对请求参数和当前状态
+  /images/{image_id}/approve:
+    post:
+      summary: Approve Image
+      operationId: approve_image_images__image_id__approve_post
+      parameters:
+      - name: image_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Image Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - approved
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+        '409':
+          description: 请先选择候选图
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: IMAGE_NOT_SELECTED
+                  message: 请先选择候选图
+                  action: 请核对请求参数和当前状态
+  /artifacts/{artifact_id}/export:
+    get:
+      summary: Export Artifact
+      operationId: export_artifact_artifacts__artifact_id__export_get
+      parameters:
+      - name: artifact_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Artifact Id
+      - name: format
+        in: query
+        required: false
+        schema:
+          type: string
+          default: json
+          title: Format
+          enum:
+          - json
+          - csv
+          - md
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+            text/csv:
+              schema:
+                type: string
+                format: binary
+            text/markdown:
+              schema:
+                type: string
+                format: binary
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+        '409':
+          description: 请先审批内容
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_APPROVED
+                  message: 请先审批内容
+                  action: 请核对请求参数和当前状态
+  /products/{product_id}/export.zip:
+    get:
+      summary: Export Zip
+      operationId: export_zip_products__product_id__export_zip_get
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Product Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        '422':
+          description: 请求字段缺失或格式不正确
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 请求字段缺失或格式不正确
+                  action: 请核对请求参数和当前状态
+        '401':
+          description: 需要有效的演示令牌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: UNAUTHORIZED
+                  message: 需要有效的演示令牌
+                  action: 请核对请求参数和当前状态
+        '404':
+          description: 找不到该资源
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: 找不到该资源
+                  action: 请核对请求参数和当前状态
+        '409':
+          description: 请先审批至少一份素材
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: NOT_APPROVED
+                  message: 请先审批至少一份素材
+                  action: 请核对请求参数和当前状态
+  /jobs/{job_id}/retry:
+    post:
+      summary: Retry Job
+      operationId: retry_job_jobs__job_id__retry_post
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Job Id
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobAccepted'
+        '422':
+          description: 请求失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 请求失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 请求失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: 请求失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      description: 重新排队失败的任务，保留已完成节点。重复请求返回同一任务 ID。
+components:
+  schemas:
+    Approval:
+      properties:
+        version:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Version
+      type: object
+      required:
+      - version
+      title: Approval
+    Body_create_product_products_post:
+      properties:
+        name:
+          type: string
+          maxLength: 160
+          minLength: 1
+          title: Name
+        category:
+          type: string
+          maxLength: 80
+          minLength: 1
+          title: Category
+        files[]:
+          items:
+            type: string
+            format: binary
+          type: array
+          title: Files[]
+      type: object
+      required:
+      - name
+      - category
+      - files[]
+      title: Body_create_product_products_post
+    FactChange:
+      properties:
+        fact_id:
+          type: string
+          title: Fact Id
+        value:
+          anyOf:
+          - type: string
+          - type: integer
+          - type: number
+          - type: boolean
+          - type: 'null'
+          title: Value
+        verification:
+          type: string
+          enum:
+          - extracted
+          - seller_confirmed
+          - conflict
+          - missing
+          title: Verification
+      type: object
+      required:
+      - fact_id
+      - value
+      - verification
+      title: FactChange
+    FactChanges:
+      properties:
+        facts:
+          items:
+            $ref: '#/components/schemas/FactChange'
+          type: array
+          title: Facts
+      type: object
+      required:
+      - facts
+      title: FactChanges
+    ImageSubmission:
+      properties:
+        product_version:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Product Version
+        kinds:
+          items:
+            type: string
+            enum:
+            - white_main
+            - scene
+            - infographic
+          type: array
+          maxItems: 3
+          minItems: 1
+          title: Kinds
+        markets:
+          items:
+            type: string
+          type: array
+          maxItems: 2
+          minItems: 1
+          title: Markets
+        providers:
+          items:
+            type: string
+          type: array
+          maxItems: 4
+          title: Providers
+        n:
+          type: integer
+          maximum: 4.0
+          minimum: 1.0
+          title: N
+        idempotency_key:
+          type: string
+          maxLength: 512
+          minLength: 1
+          title: Idempotency Key
+      type: object
+      required:
+      - product_version
+      - kinds
+      - markets
+      - providers
+      - n
+      - idempotency_key
+      title: ImageSubmission
+    JobAccepted:
+      properties:
+        job_id:
+          type: string
+          title: Job Id
+      type: object
+      required:
+      - job_id
+      title: JobAccepted
+      example:
+        job_id: job-9
+    JobSubmission:
+      properties:
+        product_id:
+          type: string
+          maxLength: 128
+          minLength: 1
+          title: Product Id
+        product_version:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Product Version
+        kind:
+          type: string
+          const: content
+          title: Kind
+        targets:
+          items:
+            $ref: '#/components/schemas/Target'
+          type: array
+          maxItems: 3
+          minItems: 1
+          title: Targets
+        idempotency_key:
+          type: string
+          maxLength: 512
+          minLength: 1
+          title: Idempotency Key
+      type: object
+      required:
+      - product_id
+      - product_version
+      - kind
+      - targets
+      - idempotency_key
+      title: JobSubmission
+      example:
+        product_id: sku-demo-01
+        product_version: 1
+        kind: content
+        targets:
+        - platform: amazon
+          market: US
+        - platform: amazon
+          market: JP
+        idempotency_key: sku-demo-01:v1:content:amazon-US,amazon-JP
+    Revision:
+      properties:
+        fields:
+          $ref: '#/components/schemas/RevisionFields'
+      type: object
+      required:
+      - fields
+      title: Revision
+    RevisionFields:
+      properties:
+        title:
+          type: string
+          title: Title
+        bullets:
+          items:
+            type: string
+          type: array
+          title: Bullets
+        description:
+          type: string
+          title: Description
+        keywords:
+          items:
+            type: string
+          type: array
+          title: Keywords
+        script:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Script
+      type: object
+      required:
+      - title
+      - bullets
+      - description
+      - keywords
+      title: RevisionFields
+    Target:
+      type: object
+      required:
+      - platform
+      - market
+      properties:
+        platform:
+          type: string
+          enum:
+          - amazon
+          - tiktok_shop
+        market:
+          type: string
+          enum:
+          - US
+          - JP
+    ErrorResponse:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          - action
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            action:
+              type: string
+    Fact:
+      type: object
+      required:
+      - fact_id
+      - product_id
+      - field
+      - value
+      - unit
+      - source_id
+      - source_location
+      - verification
+      - product_version
+      properties:
+        fact_id:
+          type: string
+        product_id:
+          type: string
+        field:
+          type: string
+        value:
+          type:
+          - string
+          - number
+          - boolean
+          - 'null'
+        unit:
+          type:
+          - string
+          - 'null'
+        source_id:
+          type: string
+        source_location:
+          type: string
+        verification:
+          type: string
+          enum:
+          - extracted
+          - seller_confirmed
+          - conflict
+          - missing
+        product_version:
+          type: integer
+      example:
+        fact_id: fact-17
+        product_id: sku-demo-01
+        field: width_cm
+        value: 24
+        unit: cm
+        source_id: supplier-sheet-v1
+        source_location: row:2,column:width_cm
+        verification: seller_confirmed
+        product_version: 1
+    Rule:
+      type: object
+      required:
+      - rule_id
+      - platform
+      - marketplace
+      - category
+      - locale
+      - source_url
+      - source_excerpt
+      - effective_at
+      - retrieved_at
+      - version
+      - severity
+      - check_type
+      properties:
+        rule_id:
+          type: string
+        platform:
+          type: string
+        marketplace:
+          type: string
+        category:
+          type: string
+        locale:
+          type: string
+        source_url:
+          type: string
+        source_excerpt:
+          type: string
+        effective_at:
+          type: string
+        retrieved_at:
+          type: string
+        version:
+          type: integer
+        severity:
+          type: string
+        check_type:
+          type: string
+      example:
+        rule_id: amz-us-claim-003
+        platform: amazon
+        marketplace: US
+        category: home_storage
+        locale: en-US
+        source_url: https://...
+        source_excerpt: ≤200 字原文摘录
+        effective_at: unknown
+        retrieved_at: '2026-12-01'
+        version: 1
+        severity: block
+        check_type: claim_requires_evidence
+    Insight:
+      type: object
+      required:
+      - insight_id
+      - topic
+      - summary
+      - excerpts
+      - retrieved_at
+      - region_applicability
+      - confidence
+      - validated_by
+      - data_label
+      properties:
+        insight_id:
+          type: string
+        topic:
+          type: string
+        summary:
+          type: string
+        excerpts:
+          type: array
+          items:
+            type: object
+            required:
+            - text
+            - url
+            - author
+            properties:
+              text:
+                type: string
+              url:
+                type: string
+              author:
+                type: string
+        retrieved_at:
+          type: string
+        region_applicability:
+          type: object
+          additionalProperties:
+            type: string
+            enum:
+            - direct
+            - hypothesis
+        confidence:
+          type: string
+        validated_by:
+          type: array
+          items:
+            type: string
+        data_label:
+          type: string
+      example:
+        insight_id: ins-03
+        topic: 小户型桌面整理
+        summary: 桌面窄的用户最在意竖向利用空间和不挡显示器
+        excerpts:
+        - text: ≤100 字摘录
+          url: https://www.zhihu.com/...
+          author: xxx
+        retrieved_at: '2026-12-01'
+        region_applicability:
+          CN: direct
+          JP: hypothesis
+          US: hypothesis
+        confidence: medium
+        validated_by: []
+        data_label: real
+    Brief:
+      type: object
+      required:
+      - brief_id
+      - product_id
+      - product_version
+      - platform
+      - market
+      - locale
+      - audience_hypothesis
+      - scenarios
+      - terminology
+      - units
+      - tone
+      - forbidden_claims
+      - uncertainties
+      - image_scene_prompt
+      properties:
+        brief_id:
+          type: string
+        product_id:
+          type: string
+        product_version:
+          type: integer
+        platform:
+          type: string
+        market:
+          type: string
+        locale:
+          type: string
+        audience_hypothesis:
+          type: string
+        scenarios:
+          type: array
+          items:
+            type: object
+            required:
+            - text
+            - basis
+            - ref
+            - status
+            properties:
+              text:
+                type: string
+              basis:
+                type: string
+              ref:
+                type: string
+              status:
+                type: string
+        terminology:
+          type: array
+          items:
+            type: object
+            required:
+            - zh
+            - target
+            - source
+            properties:
+              zh:
+                type: string
+              target:
+                type: string
+              source:
+                type: string
+        units:
+          type: string
+        tone:
+          type: string
+        forbidden_claims:
+          type: array
+          items:
+            type: string
+        uncertainties:
+          type: array
+          items:
+            type: string
+        image_scene_prompt:
+          type: string
+      example:
+        brief_id: brief-001
+        product_id: sku-demo-01
+        product_version: 1
+        platform: amazon
+        market: JP
+        locale: ja-JP
+        audience_hypothesis: 在小户型中居家办公的人
+        scenarios:
+        - text: 省スペース
+          basis: insight
+          ref: ins-03
+          status: hypothesis
+        terminology:
+        - zh: 收纳架
+          target: 収納ラック
+          source: brand_glossary
+        units: metric
+        tone: 简洁、讲实用
+        forbidden_claims:
+        - 抗菌
+        - 环保认证
+        uncertainties:
+        - 缺少日本站的评论来验证省空间这一诉求
+        image_scene_prompt: compact Japanese home desk, natural light, ...（只描述背景和环境）
+    ContentDraft:
+      type: object
+      required:
+      - artifact_id
+      - product_id
+      - product_version
+      - brief_id
+      - platform
+      - market
+      - locale
+      - version
+      - fields
+      - claim_evidence
+      - strategy_notes
+      - warnings
+      - status
+      - prompt_version
+      - model
+      properties:
+        artifact_id:
+          type: string
+        product_id:
+          type: string
+        product_version:
+          type: integer
+        brief_id:
+          type: string
+        platform:
+          type: string
+        market:
+          type: string
+        locale:
+          type: string
+        version:
+          type: integer
+        fields:
+          type: object
+          required:
+          - title
+          - bullets
+          - description
+          - keywords
+          - script
+          properties:
+            title:
+              type: string
+            bullets:
+              type: array
+              items:
+                type: string
+            description:
+              type: string
+            keywords:
+              type: array
+              items:
+                type: string
+            script:
+              type:
+              - string
+              - 'null'
+        claim_evidence:
+          type: array
+          items:
+            type: object
+            required:
+            - field
+            - span
+            - fact_ids
+            - derivation
+            properties:
+              field:
+                type: string
+              span:
+                type: string
+              fact_ids:
+                type: array
+                items:
+                  type: string
+              derivation:
+                type: string
+                enum:
+                - direct
+                - unit_convert
+                - translate
+                - summarize
+        strategy_notes:
+          type: array
+          items:
+            type: object
+            required:
+            - field
+            - note
+            - basis
+            - ref
+            properties:
+              field:
+                type: string
+              note:
+                type: string
+              basis:
+                type: string
+              ref:
+                type:
+                - string
+                - 'null'
+        warnings:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum:
+          - draft
+          - needs_review
+          - approved
+          - stale
+          - exported
+        prompt_version:
+          type: string
+        model:
+          type: string
+      example:
+        artifact_id: art-101
+        product_id: sku-demo-01
+        product_version: 1
+        brief_id: brief-001
+        platform: amazon
+        market: US
+        locale: en-US
+        version: 1
+        fields:
+          title: Bamboo Desk Organizer, 2-Tier, 9.4 in (24 cm) Wide, Compact Shelf for Small Desks
+          bullets:
+          - '...'
+          - '...'
+          - '...'
+          - '...'
+          - '...'
+          description: '...'
+          keywords:
+          - desk organizer
+          - '...'
+          script: null
+        claim_evidence:
+        - field: title
+          span: 9.4 in (24 cm)
+          fact_ids:
+          - fact-17
+          derivation: unit_convert
+        - field: title
+          span: Bamboo
+          fact_ids:
+          - fact-05
+          derivation: direct
+        strategy_notes:
+        - field: title
+          note: 英寸在前、厘米在括号内
+          basis: market_convention
+          ref: null
+        warnings: []
+        status: draft
+        prompt_version: platform-content-writer@0.3
+        model: llm-xxx
+    CheckResult:
+      type: object
+      required:
+      - check_id
+      - target_type
+      - target_id
+      - layer
+      - rule_id
+      - severity
+      - field
+      - quote
+      - problem
+      - missing_evidence
+      - suggestion
+      properties:
+        check_id:
+          type: string
+        target_type:
+          type: string
+        target_id:
+          type: string
+        layer:
+          type: string
+          enum:
+          - hard
+          - semantic
+          - fidelity
+        rule_id:
+          type: string
+        severity:
+          type: string
+          enum:
+          - block
+          - warn
+          - info_missing
+          - pass
+        field:
+          type: string
+        quote:
+          type: string
+        problem:
+          type: string
+        missing_evidence:
+          type: string
+        suggestion:
+          type: string
+      example:
+        check_id: chk-555
+        target_type: artifact
+        target_id: art-101
+        layer: hard
+        rule_id: amz-us-claim-003
+        severity: block
+        field: bullets[2]
+        quote: Antibacterial rate 99.9%
+        problem: 这是功效声明，但资料中没有检测报告
+        missing_evidence: 抗菌检测报告（需对应具体型号）
+        suggestion: 删除该句，或改为 Easy to wipe clean（需要有“表面可擦拭”这一事实）
+    ImageCandidate:
+      type: object
+      required:
+      - image_id
+      - product_id
+      - product_version
+      - kind
+      - platform
+      - market
+      - source_image_id
+      - mask_id
+      - provider
+      - model_version
+      - prompt
+      - negative_prompt
+      - seed
+      - cost_usd
+      - latency_ms
+      - storage_path
+      - fidelity
+      - depends_on_facts
+      - status
+      properties:
+        image_id:
+          type: string
+        product_id:
+          type: string
+        product_version:
+          type: integer
+        kind:
+          type: string
+          enum:
+          - white_main
+          - scene
+          - infographic
+        platform:
+          type: string
+        market:
+          type: string
+        source_image_id:
+          type: string
+        mask_id:
+          type: string
+        provider:
+          type: string
+        model_version:
+          type: string
+        prompt:
+          type: string
+        negative_prompt:
+          type: string
+        seed:
+          type: integer
+        cost_usd:
+          type: number
+        latency_ms:
+          type: integer
+        storage_path:
+          type: string
+        fidelity:
+          type: object
+          required:
+          - ssim
+          - delta_e
+          - vlm_findings
+          - passed
+          - thresholds
+          properties:
+            ssim:
+              type: number
+            delta_e:
+              type: number
+            vlm_findings:
+              type: array
+              items:
+                type: string
+            passed:
+              type: boolean
+            thresholds:
+              type: object
+              required:
+              - ssim_min
+              - delta_e_max
+              properties:
+                ssim_min:
+                  type: number
+                delta_e_max:
+                  type: number
+        depends_on_facts:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum:
+          - candidate
+          - selected
+          - approved
+          - stale
+          - blocked
+      example:
+        image_id: img-301
+        product_id: sku-demo-01
+        product_version: 1
+        kind: scene
+        platform: amazon
+        market: JP
+        source_image_id: photo-01
+        mask_id: mask-01
+        provider: provider_a
+        model_version: xxx
+        prompt: '...'
+        negative_prompt: '...'
+        seed: 1234
+        cost_usd: 0.04
+        latency_ms: 18000
+        storage_path: images/sku-demo-01/img-301.png
+        fidelity:
+          ssim: 0.97
+          delta_e: 1.8
+          vlm_findings: []
+          passed: true
+          thresholds:
+            ssim_min: 0.95
+            delta_e_max: 3.0
+        depends_on_facts: []
+        status: candidate
+    Job:
+      type: object
+      required:
+      - job_id
+      - kind
+      - product_id
+      - product_version
+      - targets
+      - status
+      - nodes
+      - idempotency_key
+      - created_at
+      - heartbeat_at
+      properties:
+        job_id:
+          type: string
+        kind:
+          type: string
+          enum:
+          - content
+          - image
+        product_id:
+          type: string
+        product_version:
+          type: integer
+        targets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Target'
+        status:
+          type: string
+          enum:
+          - queued
+          - running
+          - needs_input
+          - needs_review
+          - approved
+          - exported
+          - failed
+          - cancelled
+        nodes:
+          type: array
+          items:
+            type: object
+            required:
+            - name
+            - target
+            - status
+            - attempts
+            - error
+            properties:
+              name:
+                type: string
+              target:
+                type: string
+              status:
+                type: string
+                enum:
+                - pending
+                - running
+                - done
+                - failed
+                - needs_input
+              attempts:
+                type: integer
+              error:
+                anyOf:
+                - type: object
+                  required:
+                  - code
+                  - message
+                  - action
+                  properties:
+                    code:
+                      type: string
+                    message:
+                      type: string
+                    action:
+                      type: string
+                - type: 'null'
+        idempotency_key:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        heartbeat_at:
+          type: string
+          format: date-time
+      example:
+        job_id: job-9
+        kind: content
+        product_id: sku-demo-01
+        product_version: 1
+        targets:
+        - platform: amazon
+          market: US
+        - platform: amazon
+          market: JP
+        status: running
+        nodes:
+        - name: build_brief
+          target: amazon/US
+          status: done
+          attempts: 1
+          error: null
+        - name: generate_content
+          target: amazon/US
+          status: running
+          attempts: 1
+          error: null
+        idempotency_key: sku-demo-01:v1:content:amazon-US,amazon-JP
+        created_at: '...'
+        heartbeat_at: '...'
+    OriginalImage:
+      type: object
+      required:
+      - source_image_id
+      - url
+      properties:
+        source_image_id:
+          type: string
+        url:
+          type: string
+          format: uri
+    ImageCandidateView:
+      allOf:
+      - $ref: '#/components/schemas/ImageCandidate'
+      - type: object
+        required:
+        - url
+        properties:
+          url:
+            type: string
+            format: uri
+    Product:
+      type: object
+      required:
+      - product_id
+      - name
+      - category
+      - product_version
+      properties:
+        product_id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        product_version:
+          type: integer
+          minimum: 1
+  securitySchemes:
+    DemoBearer:
+      type: http
+      scheme: bearer
+security:
+- DemoBearer: []

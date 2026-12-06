@@ -1,0 +1,207 @@
+[
+  {
+    "rule_id": "amz-us-claim-pesticide",
+    "platform": "amazon",
+    "marketplace": "US",
+    "category": "home_storage",
+    "locale": "en-US",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/GLX9EJX844SNJX7J",
+    "source_excerpt": "products that are marketed to disinfect, remove allergens, or prevent bacteria, or that make any other antimicrobial, antifungal, antibacterial claim",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "block",
+    "check_type": "forbidden_term",
+    "params": {
+      "terms": [
+        "antibacterial",
+        "antimicrobial",
+        "抗菌",
+        "除菌"
+      ]
+    }
+  },
+  {
+    "rule_id": "amz-us-claim-promo",
+    "platform": "amazon",
+    "marketplace": "US",
+    "category": "home_storage",
+    "locale": "en-US",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/GYTR6SYGFA5E3EQC",
+    "source_excerpt": "Titles must not contain promotional phrases, such as \"free shipping\" or \"100% quality guaranteed.\"",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "block",
+    "check_type": "forbidden_term",
+    "params": {
+      "terms": [
+        "free shipping",
+        "100% quality guaranteed",
+        "100%"
+      ]
+    }
+  },
+  {
+    "rule_id": "amz-us-claim-badge",
+    "platform": "amazon",
+    "marketplace": "US",
+    "category": "home_storage",
+    "locale": "en-US",
+    "source_url": "https://sellercentral.amazon.in/help/hub/reference/external/G200898440",
+    "source_excerpt": "Product images should not include any badges used on Amazon.com, including 'Amazon's Choice', 'Premium Choice', 'Best seller' or 'Top seller'.",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "block",
+    "check_type": "forbidden_term",
+    "params": {
+      "terms": [
+        "best seller",
+        "top seller",
+        "amazon's choice"
+      ]
+    }
+  },
+  {
+    "rule_id": "amz-us-title-len",
+    "platform": "amazon",
+    "marketplace": "US",
+    "category": "home_storage",
+    "locale": "en-US",
+    "source_url": "https://images-na.ssl-images-amazon.com/images/G/01/help/Pets-Style_Guide.pdf",
+    "source_excerpt": "Limit to 200 characters. Note: The maximum character limit is 250 however, we advise you to limit to 200 characters.",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "warn",
+    "check_type": "max_length",
+    "params": {
+      "field": "title",
+      "max_chars": 200
+    }
+  },
+  {
+    "rule_id": "amz-us-unit-format",
+    "platform": "amazon",
+    "marketplace": "US",
+    "category": "home_storage",
+    "locale": "en-US",
+    "source_url": "https://m.media-amazon.com/images/G/35/sp-marketing-toolkit/Sellerfacingguides/Amazon_Listings_Product_Detail_Page_Guide.pdf",
+    "source_excerpt": "Use numerals: \"2\" instead of \"two\". Titles can abbreviate measurements, such as \"cm\", \"oz\", \"in\", and \"kg\". Don't use non-language ASCII characters such as $, ©, or ®.",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "warn",
+    "check_type": "unit_format",
+    "params": {
+      "primary_unit": "imperial",
+      "note": "官方只要求数字+常见缩写；标题先英寸、括号补厘米是美国站惯例，不是平台硬性要求"
+    }
+  },
+  {
+    "rule_id": "amz-us-image-bg",
+    "platform": "amazon",
+    "marketplace": "US",
+    "category": "home_storage",
+    "locale": "en-US",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/G1881",
+    "source_excerpt": "Have a pure white background (RGB color values: 255, 255, 255) to create a consistent shopping experience for customers across search and product detail pages.",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "block",
+    "check_type": "image_bg_white",
+    "params": {
+      "background": "pure_white"
+    }
+  },
+  {
+    "rule_id": "amz-us-image-fill",
+    "platform": "amazon",
+    "marketplace": "US",
+    "category": "home_storage",
+    "locale": "en-US",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/G1881",
+    "source_excerpt": "Show the product as 85% of the image.",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "warn",
+    "check_type": "image_fill_ratio",
+    "params": {
+      "min_ratio": 0.85
+    }
+  },
+  {
+    "rule_id": "amz-us-image-text",
+    "platform": "amazon",
+    "marketplace": "US",
+    "category": "home_storage",
+    "locale": "en-US",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/G1881",
+    "source_excerpt": "No text, logos, borders, color blocks, watermarks, or other graphics covering the product or in the background.",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "block",
+    "check_type": "image_no_text",
+    "params": null
+  },
+  {
+    "rule_id": "amz-jp-title-len",
+    "platform": "amazon",
+    "marketplace": "JP",
+    "category": "home_storage",
+    "locale": "ja-JP",
+    "source_url": "https://sellercentral-japan.amazon.com/help/hub/reference/external/GYTR6SYGFA5E3EQC?mons_sel_locale=ja_JP",
+    "source_excerpt": "商品名は、スペースを含めて75文字を超えてはなりません。",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "block",
+    "check_type": "max_length",
+    "params": {
+      "field": "title",
+      "max_chars": 75
+    }
+  },
+  {
+    "rule_id": "amz-jp-claim-promo",
+    "platform": "amazon",
+    "marketplace": "JP",
+    "category": "home_storage",
+    "locale": "ja-JP",
+    "source_url": "https://sellercentral-japan.amazon.com/help/hub/reference/external/GYTR6SYGFA5E3EQC?mons_sel_locale=ja_JP",
+    "source_excerpt": "商品名にプロモーション的な意味のある語句を含めることはできません。例：「無料配送」または「100% 品質保証、人気商品、ベストセラー」",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "block",
+    "check_type": "forbidden_term",
+    "params": {
+      "terms": [
+        "無料配送",
+        "100%品質保証",
+        "人気商品",
+        "ベストセラー",
+        "100%"
+      ]
+    }
+  },
+  {
+    "rule_id": "amz-jp-image-text",
+    "platform": "amazon",
+    "marketplace": "JP",
+    "category": "home_storage",
+    "locale": "ja-JP",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/G1881",
+    "source_excerpt": "No text, logos, borders, color blocks, watermarks, or other graphics covering the product or in the background.",
+    "effective_at": "unknown",
+    "retrieved_at": "2026-12-02",
+    "version": 1,
+    "severity": "block",
+    "check_type": "image_no_text",
+    "params": null
+  }
+]

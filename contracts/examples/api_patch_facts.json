@@ -1,0 +1,10 @@
+{
+  "product_version": 2,
+  "stale_artifacts": [
+    "art-101",
+    "art-102"
+  ],
+  "stale_images": [
+    "img-304"
+  ]
+}

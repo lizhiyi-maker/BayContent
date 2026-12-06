@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "insight",
+            "rule",
+            "market_convention",
+            "hypothesis"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        },
+        "status": {
+          "enum": [
+            "validated",
+            "hypothesis"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "basis",
+        "status"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "Term": {
+      "additionalProperties": false,
+      "properties": {
+        "zh": {
+          "title": "Zh",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "zh",
+        "target",
+        "source"
+      ],
+      "title": "Term",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "brief_id": {
+      "title": "Brief Id",
+      "type": "string"
+    },
+    "product_id": {
+      "title": "Product Id",
+      "type": "string"
+    },
+    "product_version": {
+      "minimum": 1,
+      "title": "Product Version",
+      "type": "integer"
+    },
+    "platform": {
+      "enum": [
+        "amazon",
+        "tiktok_shop"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "market": {
+      "enum": [
+        "US",
+        "JP"
+      ],
+      "title": "Market",
+      "type": "string"
+    },
+    "locale": {
+      "enum": [
+        "en-US",
+        "ja-JP"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "audience_hypothesis": {
+      "title": "Audience Hypothesis",
+      "type": "string"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/Scenario"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    },
+    "terminology": {
+      "items": {
+        "$ref": "#/$defs/Term"
+      },
+      "title": "Terminology",
+      "type": "array"
+    },
+    "units": {
+      "enum": [
+        "metric",
+        "imperial",
+        "metric_with_imperial"
+      ],
+      "title": "Units",
+      "type": "string"
+    },
+    "tone": {
+      "title": "Tone",
+      "type": "string"
+    },
+    "forbidden_claims": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Forbidden Claims",
+      "type": "array"
+    },
+    "uncertainties": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainties",
+      "type": "array"
+    },
+    "image_scene_prompt": {
+      "title": "Image Scene Prompt",
+      "type": "string"
+    }
+  },
+  "required": [
+    "brief_id",
+    "product_id",
+    "product_version",
+    "platform",
+    "market",
+    "locale",
+    "audience_hypothesis",
+    "scenarios",
+    "terminology",
+    "units",
+    "tone",
+    "forbidden_claims",
+    "uncertainties",
+    "image_scene_prompt"
+  ],
+  "title": "Brief",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

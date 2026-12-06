@@ -1,0 +1,53 @@
+{
+  "brief_id": "brief-001",
+  "product_id": "sku-demo-01",
+  "product_version": 1,
+  "platform": "amazon",
+  "market": "US",
+  "locale": "en-US",
+  "audience_hypothesis": "在家办公、桌面进深不足 60 cm 的人",
+  "scenarios": [
+    {
+      "text": "small desk, monitor in the middle",
+      "basis": "insight",
+      "ref": "ins-02",
+      "status": "hypothesis"
+    },
+    {
+      "text": "vertical storage instead of floor space",
+      "basis": "insight",
+      "ref": "ins-01",
+      "status": "hypothesis"
+    },
+    {
+      "text": "inches first, centimeters in parentheses",
+      "basis": "market_convention",
+      "ref": null,
+      "status": "validated"
+    }
+  ],
+  "terminology": [
+    {
+      "zh": "收纳架",
+      "target": "desk organizer",
+      "source": "brand_glossary"
+    },
+    {
+      "zh": "两层",
+      "target": "2-tier",
+      "source": "brand_glossary"
+    }
+  ],
+  "units": "metric_with_imperial",
+  "tone": "简洁、讲实用，不堆形容词",
+  "forbidden_claims": [
+    "抗菌",
+    "环保认证",
+    "治疗颈椎病"
+  ],
+  "uncertainties": [
+    "缺少美国站评论来验证“窄桌面”这一诉求",
+    "关键词无真实搜索量数据"
+  ],
+  "image_scene_prompt": "bright home office desk with a laptop and monitor, morning daylight, neutral wall, shallow depth of field; do not alter the product itself"
+}

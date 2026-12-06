@@ -1,0 +1,455 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "art-101",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "brief_id": "brief-001",
+      "platform": "amazon",
+      "market": "US",
+      "locale": "en-US",
+      "version": 1,
+      "fields": {
+        "title": "Bamboo Desk Organizer, 2-Tier, 9.4 in (24 cm) Wide, Compact Shelf for Small Desks",
+        "bullets": [
+          "Two tiers keep pens, sticky notes and small devices within reach on a crowded desk.",
+          "9.4 in (24 cm) wide, 4.7 in (12 cm) deep and 7.1 in (18 cm) tall — it takes vertical space, not floor space.",
+          "Bamboo build in a natural finish, light enough to move with one hand (1.98 lb / 900 g).",
+          "Set includes one rack and one instruction sheet; no batteries required.",
+          "Slots fit under most monitors, so the screen stays unobstructed."
+        ],
+        "description": "A two-tier bamboo rack sized for narrow desks: 9.4 in (24 cm) wide, 4.7 in (12 cm) deep and 7.1 in (18 cm) tall. It holds stationery, cables and small devices on two levels, so the flat part of the desk stays clear. The set contains one rack and one instruction sheet.",
+        "keywords": [
+          "desk organizer",
+          "bamboo desk shelf",
+          "small desk storage",
+          "2 tier organizer",
+          "monitor stand shelf"
+        ],
+        "script": null
+      },
+      "claim_evidence": [
+        {
+          "field": "title",
+          "span": "9.4 in (24 cm)",
+          "fact_ids": [
+            "fact-17"
+          ],
+          "derivation": "unit_convert"
+        },
+        {
+          "field": "title",
+          "span": "Bamboo",
+          "fact_ids": [
+            "fact-05"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "title",
+          "span": "2-Tier",
+          "fact_ids": [
+            "fact-20"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "bullets[1]",
+          "span": "4.7 in (12 cm)",
+          "fact_ids": [
+            "fact-18"
+          ],
+          "derivation": "unit_convert"
+        },
+        {
+          "field": "bullets[1]",
+          "span": "7.1 in (18 cm)",
+          "fact_ids": [
+            "fact-19"
+          ],
+          "derivation": "unit_convert"
+        },
+        {
+          "field": "bullets[2]",
+          "span": "1.98 lb / 900 g",
+          "fact_ids": [
+            "fact-21"
+          ],
+          "derivation": "unit_convert"
+        },
+        {
+          "field": "bullets[2]",
+          "span": "Bamboo",
+          "fact_ids": [
+            "fact-05"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "bullets[3]",
+          "span": "one rack and one instruction sheet",
+          "fact_ids": [
+            "fact-23"
+          ],
+          "derivation": "translate"
+        },
+        {
+          "field": "bullets[3]",
+          "span": "no batteries required",
+          "fact_ids": [
+            "fact-24"
+          ],
+          "derivation": "direct"
+        }
+      ],
+      "strategy_notes": [
+        {
+          "field": "title",
+          "note": "英寸在前、厘米放括号内，符合美国读者习惯",
+          "basis": "market_convention",
+          "ref": null
+        },
+        {
+          "field": "title",
+          "note": "删掉 Multi-function：无事实支撑，属夸大",
+          "basis": "rule",
+          "ref": "amz-us-forbidden-term"
+        },
+        {
+          "field": "bullets[4]",
+          "note": "显示器下方可用，来自知乎洞察卡 #2，标注为假设",
+          "basis": "insight",
+          "ref": "ins-02"
+        }
+      ],
+      "warnings": [
+        "关键词未使用真实搜索量数据，仅为建议",
+        "“under most monitors” 未由实拍尺寸验证，演示前请人工确认"
+      ],
+      "status": "needs_review",
+      "prompt_version": "platform-content-writer@0.3",
+      "model": "llm-demo"
+    },
+    {
+      "artifact_id": "art-102",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "brief_id": "brief-002",
+      "platform": "amazon",
+      "market": "JP",
+      "locale": "ja-JP",
+      "version": 1,
+      "fields": {
+        "title": "卓上収納ラック 2段 竹製 幅24cm 省スペース デスク整理",
+        "bullets": [
+          "2段の棚で、ペンや付箋、小物を手の届く場所にまとめられます。",
+          "幅24cm・奥行12cm・高さ18cm。狭いデスクでも置き場所を取らず、縦の空間を使えます。",
+          "竹製のナチュラルカラー。乾いた布でさっと拭ける仕上げです。",
+          "セット内容は本体1台と説明書1枚。電池は使用しません。",
+          "モニター下のすき間にも収まり、画面を遮らない高さです。"
+        ],
+        "description": "幅24cm・奥行12cm・高さ18cmの2段ラックです。文房具やケーブル、小型機器を2段に分けて収納でき、デスクの平面を広く使えます。セット内容は本体1台と説明書1枚です。",
+        "keywords": [
+          "卓上収納",
+          "デスク収納ラック",
+          "竹製 ラック",
+          "2段 収納",
+          "モニター下 収納"
+        ],
+        "script": null
+      },
+      "claim_evidence": [
+        {
+          "field": "title",
+          "span": "幅24cm",
+          "fact_ids": [
+            "fact-17"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "title",
+          "span": "竹製",
+          "fact_ids": [
+            "fact-05"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "title",
+          "span": "2段",
+          "fact_ids": [
+            "fact-20"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "bullets[1]",
+          "span": "奥行12cm",
+          "fact_ids": [
+            "fact-18"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "bullets[1]",
+          "span": "高さ18cm",
+          "fact_ids": [
+            "fact-19"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "bullets[3]",
+          "span": "本体1台と説明書1枚",
+          "fact_ids": [
+            "fact-23"
+          ],
+          "derivation": "direct"
+        },
+        {
+          "field": "bullets[3]",
+          "span": "電池は使用しません",
+          "fact_ids": [
+            "fact-24"
+          ],
+          "derivation": "direct"
+        }
+      ],
+      "strategy_notes": [
+        {
+          "field": "title",
+          "note": "大詞＋規格＋シーンで区切り、日本站の表記に寄せる",
+          "basis": "market_convention",
+          "ref": null
+        },
+        {
+          "field": "title",
+          "note": "省スペース 来自知乎洞察卡 #3，日本站尚未验证",
+          "basis": "insight",
+          "ref": "ins-03"
+        }
+      ],
+      "warnings": [
+        "「省スペース」は知乎の洞察に基づく仮説で、日本站の評論による裏付けは未取得",
+        "キーワードは実検索量データ未使用のため「提案」扱い"
+      ],
+      "status": "needs_review",
+      "prompt_version": "platform-content-writer@0.3",
+      "model": "llm-demo"
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "chk-555",
+      "target_type": "artifact",
+      "target_id": "art-101-checkcase",
+      "layer": "hard",
+      "rule_id": "amz-us-claim-003",
+      "severity": "block",
+      "field": "bullets[2]",
+      "quote": "Antibacterial rate 99.9%",
+      "problem": "这是功效声明，但资料中没有检测报告",
+      "missing_evidence": "抗菌检测报告（需对应具体型号与批次）",
+      "suggestion": "删除该句；或改为 Easy to wipe clean（前提是 fact 中有“表面可擦拭”一项）"
+    },
+    {
+      "check_id": "chk-556",
+      "target_type": "artifact",
+      "target_id": "art-102",
+      "layer": "semantic",
+      "rule_id": "amz-jp-localize-001",
+      "severity": "info_missing",
+      "field": "title",
+      "quote": "省スペース",
+      "problem": "场景词来自中国社区内容，属假设，缺少日本站证据",
+      "missing_evidence": "日本站同类商品的评论或客服记录",
+      "suggestion": "保留但标注为假设；拿到评论佐证后再改为已验证"
+    },
+    {
+      "check_id": "chk-557",
+      "target_type": "artifact",
+      "target_id": "art-101",
+      "layer": "hard",
+      "rule_id": "amz-us-title-len",
+      "severity": "pass",
+      "field": "title",
+      "quote": "Bamboo Desk Organizer, 2-Tier, 9.4 in (24 cm) Wide, Compact Shelf for Small Desks",
+      "problem": "长度 88 字符，未超过 200",
+      "missing_evidence": null,
+      "suggestion": null
+    }
+  ],
+  "briefs": [
+    {
+      "brief_id": "brief-001",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "platform": "amazon",
+      "market": "US",
+      "locale": "en-US",
+      "audience_hypothesis": "在家办公、桌面进深不足 60 cm 的人",
+      "scenarios": [
+        {
+          "text": "small desk, monitor in the middle",
+          "basis": "insight",
+          "ref": "ins-02",
+          "status": "hypothesis"
+        },
+        {
+          "text": "vertical storage instead of floor space",
+          "basis": "insight",
+          "ref": "ins-01",
+          "status": "hypothesis"
+        },
+        {
+          "text": "inches first, centimeters in parentheses",
+          "basis": "market_convention",
+          "ref": null,
+          "status": "validated"
+        }
+      ],
+      "terminology": [
+        {
+          "zh": "收纳架",
+          "target": "desk organizer",
+          "source": "brand_glossary"
+        },
+        {
+          "zh": "两层",
+          "target": "2-tier",
+          "source": "brand_glossary"
+        }
+      ],
+      "units": "metric_with_imperial",
+      "tone": "简洁、讲实用，不堆形容词",
+      "forbidden_claims": [
+        "抗菌",
+        "环保认证",
+        "治疗颈椎病"
+      ],
+      "uncertainties": [
+        "缺少美国站评论来验证“窄桌面”这一诉求",
+        "关键词无真实搜索量数据"
+      ],
+      "image_scene_prompt": "bright home office desk with a laptop and monitor, morning daylight, neutral wall, shallow depth of field; do not alter the product itself"
+    },
+    {
+      "brief_id": "brief-002",
+      "product_id": "sku-demo-01",
+      "product_version": 1,
+      "platform": "amazon",
+      "market": "JP",
+      "locale": "ja-JP",
+      "audience_hypothesis": "ワンルーム・狭いデスクで在宅勤務する人",
+      "scenarios": [
+        {
+          "text": "省スペース",
+          "basis": "insight",
+          "ref": "ins-03",
+          "status": "hypothesis"
+        },
+        {
+          "text": "モニター下のすき間を使う",
+          "basis": "insight",
+          "ref": "ins-02",
+          "status": "hypothesis"
+        },
+        {
+          "text": "タイトルは大詞＋規格＋シーンで区切る",
+          "basis": "market_convention",
+          "ref": null,
+          "status": "validated"
+        }
+      ],
+      "terminology": [
+        {
+          "zh": "收纳架",
+          "target": "収納ラック",
+          "source": "brand_glossary"
+        },
+        {
+          "zh": "两层",
+          "target": "2段",
+          "source": "brand_glossary"
+        }
+      ],
+      "units": "metric",
+      "tone": "簡潔・実用重視、断定表現を避ける",
+      "forbidden_claims": [
+        "抗菌",
+        "99.9%",
+        "治療"
+      ],
+      "uncertainties": [
+        "「省スペース」は知乎の仮説で、日本站の評論による裏付けはまだ無い"
+      ],
+      "image_scene_prompt": "compact Japanese apartment desk by a window, low monitor stand, warm indoor light, tatami-free modern room; do not alter the product itself"
+    }
+  ],
+  "insights": [
+    {
+      "insight_id": "ins-01",
+      "topic": "小户型桌面整理",
+      "summary": "桌面窄的用户更在意竖向收纳和取用顺手",
+      "excerpts": [
+        {
+          "text": "桌面太窄，东西只能往上叠，平面根本摊不开。",
+          "url": "https://example.local/ins-01",
+          "author": "匿名（模拟）"
+        }
+      ],
+      "retrieved_at": "2026-12-02",
+      "region_applicability": {
+        "CN": "direct",
+        "JP": "hypothesis",
+        "US": "hypothesis"
+      },
+      "confidence": "medium",
+      "validated_by": [],
+      "data_label": "simulated"
+    },
+    {
+      "insight_id": "ins-02",
+      "topic": "显示器下方空间",
+      "summary": "显示器下方放矮架可以收纳又不挡视线",
+      "excerpts": [
+        {
+          "text": "显示器底下空着一大块，放个矮架子反而顺手。",
+          "url": "https://example.local/ins-02",
+          "author": "匿名（模拟）"
+        }
+      ],
+      "retrieved_at": "2026-12-02",
+      "region_applicability": {
+        "CN": "direct",
+        "JP": "hypothesis",
+        "US": "hypothesis"
+      },
+      "confidence": "medium",
+      "validated_by": [],
+      "data_label": "simulated"
+    },
+    {
+      "insight_id": "ins-03",
+      "topic": "日本居家收纳",
+      "summary": "日本小户型内容里『省スペース』『すき間』是高频表达，但未由日本站评论验证",
+      "excerpts": [
+        {
+          "text": "ワンルームだと、すき間をどう使うかが焦点になる。",
+          "url": "https://example.local/ins-03",
+          "author": "匿名（模拟）"
+        }
+      ],
+      "retrieved_at": "2026-12-02",
+      "region_applicability": {
+        "CN": "not_applicable",
+        "JP": "hypothesis",
+        "US": "not_applicable"
+      },
+      "confidence": "low",
+      "validated_by": [],
+      "data_label": "simulated"
+    }
+  ]
+}

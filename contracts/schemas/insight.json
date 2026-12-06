@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "InsightExcerpt": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 100,
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "author": {
+          "title": "Author",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "url",
+        "author"
+      ],
+      "title": "InsightExcerpt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "insight_id": {
+      "title": "Insight Id",
+      "type": "string"
+    },
+    "topic": {
+      "title": "Topic",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "excerpts": {
+      "items": {
+        "$ref": "#/$defs/InsightExcerpt"
+      },
+      "title": "Excerpts",
+      "type": "array"
+    },
+    "retrieved_at": {
+      "format": "date",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "region_applicability": {
+      "additionalProperties": {
+        "enum": [
+          "direct",
+          "hypothesis",
+          "not_applicable"
+        ],
+        "type": "string"
+      },
+      "title": "Region Applicability",
+      "type": "object"
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "validated_by": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Validated By",
+      "type": "array"
+    },
+    "data_label": {
+      "enum": [
+        "real",
+        "anonymized",
+        "simulated"
+      ],
+      "title": "Data Label",
+      "type": "string"
+    }
+  },
+  "required": [
+    "insight_id",
+    "topic",
+    "summary",
+    "excerpts",
+    "retrieved_at",
+    "region_applicability",
+    "confidence",
+    "data_label"
+  ],
+  "title": "Insight",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

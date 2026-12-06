@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "product_id": {
+      "title": "Product Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "product_version": {
+      "minimum": 1,
+      "title": "Product Version",
+      "type": "integer"
+    },
+    "unknown_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknown Fields",
+      "type": "array"
+    },
+    "prohibited_claims": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Prohibited Claims",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "product_id",
+    "name",
+    "category",
+    "product_version",
+    "created_at"
+  ],
+  "title": "Product",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

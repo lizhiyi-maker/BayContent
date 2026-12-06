@@ -1,0 +1,15 @@
+{
+  "rule_id": "amz-us-claim-003",
+  "platform": "amazon",
+  "marketplace": "US",
+  "category": "home_storage",
+  "locale": "en-US",
+  "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/",
+  "source_excerpt": "【占位·待核验】正式演示前必须替换为官方原文，未核验规则不得作为阻断依据。",
+  "effective_at": "unknown",
+  "retrieved_at": "2026-12-02",
+  "version": 1,
+  "severity": "block",
+  "check_type": "claim_requires_evidence",
+  "params": null
+}
